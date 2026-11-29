@@ -42,7 +42,7 @@ export default async function EnquiryPage({ params }: PageProps<"/admin/enquirie
           </section>
           {e.tool_summary && (
             <section className="rounded-lg border border-line bg-paper p-6">
-              <h2 className="text-lg font-semibold">{e.tool_name === "opportunity-explorer" ? "Opportunity Explorer report" : "Readiness Assessment"}</h2>
+              <h2 className="text-lg font-semibold">{e.tool_name === "market-opportunity-assessment" ? "Market Opportunity Assessment" : "Attached tool report"}</h2>
               <p className="mt-1 text-sm text-muted">As generated for the visitor and sent with the enquiry.</p>
               <pre className="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap rounded bg-mist p-4 text-sm">{e.tool_summary}</pre>
             </section>

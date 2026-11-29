@@ -2,16 +2,14 @@ import Link from "next/link";
 
 import { Logo } from "@/components/ui/Logo";
 import { COMPANY } from "@/content/company";
-import { BOUNDARY_ATTRIBUTION } from "@/data/sources";
 
 const COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Team", href: "/team" },
-      { label: "Case studies", href: "/case-studies" },
-      { label: "Insights", href: "/insights" },
+      { label: "About Us", href: "/about" },
+      { label: "Our team", href: "/about#team" },
+      { label: "Experience", href: "/about#experience" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -20,16 +18,15 @@ const COLUMNS = [
     links: [
       { label: "Solutions", href: "/solutions" },
       { label: "Industries", href: "/industries" },
-      { label: "Market coverage", href: "/markets" },
-      { label: "Intelligence dashboard", href: "/markets/dashboard" },
+      { label: "Market Opportunities", href: "/market-opportunities" },
+      { label: "Market Opportunity Assessment", href: "/market-opportunities/assessment" },
     ],
   },
   {
-    title: "Tools",
+    title: "Data",
     links: [
-      { label: "Market Opportunity Explorer", href: "/market-opportunity-explorer" },
-      { label: "Expansion Readiness Assessment", href: "/expansion-readiness" },
-      { label: "Data and methodology", href: "/methodology" },
+      { label: "Sources and standards", href: "/market-opportunities#sources" },
+      { label: "Privacy notice", href: "/privacy" },
     ],
   },
 ];
@@ -75,7 +72,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {COMPANY.legalName}. <Link href="/privacy" className="underline-offset-2 hover:underline">Privacy notice</Link>
           </p>
-          <p>{BOUNDARY_ATTRIBUTION}.</p>
+          <p>Figures on this site come from the sources named beside them.</p>
         </div>
       </div>
     </footer>

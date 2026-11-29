@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <h2 className="mb-3 text-2xl font-semibold">Who we are</h2>
           <p>{COMPANY.legalName}, {COMPANY.address.join(", ")}, is responsible for the information collected on this website.</p>
           <h2 className="mb-3 mt-10 text-2xl font-semibold">What we collect</h2>
-          <p>When you send an enquiry we collect the details you enter: your name, email address, company, phone number if given, and your message. If you choose to send us the results of the Market Opportunity Explorer or the Expansion Readiness Assessment, we also receive the answers you gave and the summary the tool produced.</p>
+          <p>When you send an enquiry we collect the details you enter: your name, email address, company, phone number if given, and your message. If you choose to send us the results of the Market Opportunity Assessment, we also receive the answers you gave and the report it produced.</p>
           <p>The tools themselves run without storing your answers unless you choose to send them to us. To protect the site from abuse we record a one-way hash of your network address for a short time to limit repeated submissions.</p>
           <h2 className="mb-3 mt-10 text-2xl font-semibold">How we use it</h2>
           <p>We use your details only to reply to your enquiry and to discuss the services you asked about. We do not sell your information or add you to marketing lists without your agreement.</p>

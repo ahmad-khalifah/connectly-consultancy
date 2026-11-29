@@ -1,47 +1,65 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
-import { NorthMap } from "@/components/maps/NorthMap";
-import { ContactBand, PageHeader, Section, SectionHeading } from "@/components/ui/primitives";
-import { CAPABILITIES, COMPANY } from "@/content/company";
+import { ContactBand, Notice, PageHeader, Section, SectionHeading } from "@/components/ui/primitives";
+import { CASE_STUDIES } from "@/content/case-studies";
+import { COMPANY, TEAM, type TeamMember } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Connectly helps startups, technology companies and businesses discover, enter and grow across Northern Nigeria.",
+  title: "About Us",
+  description: "Connectly is a market access, market intelligence and business expansion company helping technology companies and startups enter and grow across Northern Nigeria.",
   alternates: { canonical: "/about" },
 };
 
 const PRINCIPLES = [
-  { title: "Evidence before opinion", detail: "We show where every figure comes from and how much weight it can carry. When the data does not exist, we say so and plan the field research to fill the gap." },
-  { title: "Local by default", detail: "Markets are made by people: traders, associations, community leaders and institutions. Our work starts with them, not with a spreadsheet." },
-  { title: "From plan to customers", detail: "Research is only useful if it leads somewhere. We stay with a company from the first assessment through to its first customers in a new state." },
-  { title: "Honest about uncertainty", detail: "We separate sourced facts, estimates, assumptions and recommendations, so you always know which is which." },
+  { title: "Commercial first", detail: "We start from your product and your customers, not from maps or administrative data. Everything we research has to answer a business question." },
+  { title: "Evidence you can check", detail: "Every figure we show names its source, its year and who it describes. If reliable data does not exist, we say so and plan the research to fill the gap." },
+  { title: "Local by default", detail: "Markets are made by people: traders, associations, community leaders and institutions. Our work starts with them." },
+  { title: "With you to first customers", detail: "We stay from the first assessment to the first customers in a new state, not just until the report is delivered." },
 ];
 
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("");
+}
+
+function Profile({ m, large }: { m: TeamMember; large?: boolean }) {
+  return (
+    <article className="flex gap-5">
+      <div className={`relative shrink-0 overflow-hidden rounded-xl bg-brand ${large ? "h-24 w-24" : "h-16 w-16"}`}>
+        {m.photo ? (
+          <Image src={m.photo} alt={`${m.name}, ${m.title}`} fill sizes="96px" className="object-cover" />
+        ) : (
+          <span aria-hidden className={`grid h-full place-items-center font-display font-semibold text-cream ${large ? "text-2xl" : "text-lg"}`}>
+            {initials(m.name)}
+          </span>
+        )}
+      </div>
+      <div>
+        <h3 className={`${large ? "text-xl" : "text-lg"} font-semibold`}>{m.name}</h3>
+        <p className="text-sm font-medium text-accent-ink">{m.title}</p>
+        <p className="mt-2 text-muted">{m.bio}</p>
+      </div>
+    </article>
+  );
+}
+
 export default function AboutPage() {
+  const founders = TEAM.filter((m) => m.group === "founders");
+  const leads = TEAM.filter((m) => m.group === "leads");
+  const cs = CASE_STUDIES.find((c) => c.published);
   return (
     <>
-      <PageHeader title="We help companies enter and grow across Northern Nigeria" intro={`${COMPANY.legalName} is building ${COMPANY.positioning.charAt(0).toLowerCase()}${COMPANY.positioning.slice(1, -1)}.`} />
-      <Section labelledBy="what">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div className="max-w-2xl">
-            <h2 id="what" className="text-3xl font-semibold sm:text-4xl">
-              What Connectly does
-            </h2>
-            <div className="prose-c mt-6 text-lg text-muted">
-              <p>
-                Connectly helps businesses understand new markets, identify potential customers, develop market entry strategies, establish local partnerships, acquire customers and carry out regional expansion.
-              </p>
-              <p>
-                We combine market intelligence, regional knowledge, technology, local networks and operational execution. Our aim is to be a trusted market access partner for companies that want to enter and scale across Northern Nigeria.
-              </p>
-            </div>
-          </div>
-          <NorthMap className="mx-auto w-full max-w-lg" labels={false} linked={false} title="Northern Nigeria, the region Connectly works in" />
-        </div>
-      </Section>
-      <Section tone="mist" labelledBy="how-we-work">
+      <PageHeader
+        title="We help companies reach customers across Northern Nigeria"
+        intro={`${COMPANY.legalName} is a market access, market intelligence and business expansion company. We help technology companies and startups understand customers, identify commercial opportunities and carry out expansion.`}
+      />
+      <Section labelledBy="how-we-work">
         <SectionHeading id="how-we-work" title="How we work" />
-        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <div key={p.title} className="border-l-2 border-accent pl-5">
               <h3 className="text-xl font-semibold">{p.title}</h3>
@@ -50,18 +68,47 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
-      <Section labelledBy="capabilities">
-        <SectionHeading id="capabilities" title="Our capabilities" />
-        <dl className="mt-10 divide-y divide-line border-y border-line">
-          {CAPABILITIES.map((c) => (
-            <div key={c.slug} className="grid gap-2 py-6 sm:grid-cols-[1fr_2fr]">
-              <dt className="font-display text-xl font-semibold">{c.name}</dt>
-              <dd className="text-muted">{c.description}</dd>
-            </div>
+
+      {cs && (
+        <Section tone="mist" id="experience" labelledBy="experience-h" className="scroll-mt-16">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+            <SectionHeading id="experience-h" title="Experience" intro="An example of our work on the ground." />
+            <article className="rounded-xl bg-paper p-7 sm:p-9">
+              <p className="text-sm font-medium text-accent-ink">Mobility and transportation</p>
+              <h3 className="mt-2 text-2xl font-semibold">{cs.title}</h3>
+              <p className="mt-4">{cs.challenge}</p>
+              <h4 className="mt-6 font-semibold">What the work involved</h4>
+              <ul className="mt-3 space-y-2">
+                {cs.work.map((w) => (
+                  <li key={w} className="border-l-2 border-accent pl-4 text-ink/90">
+                    {w}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <Notice>The client is not named and performance figures are not published without the client’s agreement. We are happy to discuss the work in conversation.</Notice>
+              </div>
+            </article>
+          </div>
+        </Section>
+      )}
+
+      <Section id="team" labelledBy="team-h" className="scroll-mt-16">
+        <SectionHeading id="team-h" title="Our team" />
+        <h3 className="mt-10 text-sm font-semibold text-muted">Founders</h3>
+        <div className="mt-5 grid gap-10 lg:grid-cols-3">
+          {founders.map((m) => (
+            <Profile key={m.slug} m={m} large />
           ))}
-        </dl>
+        </div>
+        <h3 className="mt-14 text-sm font-semibold text-muted">Department heads</h3>
+        <div className="mt-5 grid gap-10 lg:grid-cols-3">
+          {leads.map((m) => (
+            <Profile key={m.slug} m={m} />
+          ))}
+        </div>
       </Section>
-      <ContactBand />
+      <ContactBand title="Work with the team" />
     </>
   );
 }

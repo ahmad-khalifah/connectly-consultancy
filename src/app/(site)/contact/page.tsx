@@ -16,26 +16,19 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const type = typeof sp.type === "string" && ENQUIRY_TYPES.some((t) => t.value === sp.type) ? sp.type : undefined;
   return (
     <>
-      <PageHeader title="Discuss your expansion" intro="Tell us what you’re building and where you want to grow. We reply to every enquiry by email." />
+      <PageHeader title="Talk to our team" intro="Tell us what you’re building, who you want to reach and where. We reply to every enquiry by email." />
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr]">
           <EnquiryForm initialType={type} />
           <aside className="space-y-8">
             <div>
               <h2 className="text-xl font-semibold">Not ready to talk yet?</h2>
-              <p className="mt-2 text-muted">Start with one of our tools. You can send us the result when you’re ready.</p>
-              <ul className="mt-4 space-y-2">
-                <li>
-                  <Link href="/market-opportunity-explorer" className="font-semibold text-pine hover:underline">
-                    Market Opportunity Explorer
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/expansion-readiness" className="font-semibold text-pine hover:underline">
-                    Expansion Readiness Assessment
-                  </Link>
-                </li>
-              </ul>
+              <p className="mt-2 text-muted">Start with the Market Opportunity Assessment. You can send us the result when you’re ready.</p>
+              <p className="mt-4">
+                <Link href="/market-opportunities/assessment" className="font-semibold text-pine underline-offset-4 hover:underline">
+                  Run a market opportunity assessment
+                </Link>
+              </p>
             </div>
             <div>
               <h2 className="text-xl font-semibold">Office</h2>

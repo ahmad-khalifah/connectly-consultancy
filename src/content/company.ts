@@ -4,16 +4,15 @@
 export const COMPANY = {
   legalName: "Connectly Technologies Ltd",
   brand: "Connectly",
-  positioning: "The market access and intelligence infrastructure for Northern Nigeria.",
-  headline: "Expand into Northern Nigeria with confidence.",
-  intro:
-    "Discover new markets, understand your customers and build effective pathways to adoption with Connectly’s market intelligence, regional networks and expansion capabilities.",
+  positioning: "Market access, market intelligence and expansion for companies growing across Northern Nigeria.",
+  headline: "Expand your business into Northern Nigeria.",
+  intro: "Discover your customers, understand regional opportunities and build a practical pathway to market entry and growth with Connectly.",
   address: ["38 Ebitu Ukiwe Street", "Jabi", "Abuja"],
   // Public enquiry address, set per deployment (see .env.example). Null hides it.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
 };
 
-export type CapabilitySlug = "intelligence" | "network" | "activation";
+export type CapabilitySlug = "intelligence" | "entry" | "acquisition";
 
 export interface Capability {
   slug: CapabilitySlug;
@@ -26,43 +25,53 @@ export interface Capability {
 export const CAPABILITIES: Capability[] = [
   {
     slug: "intelligence",
-    name: "Connectly Intelligence",
-    oneLine: "Understand the market before you commit to it.",
+    name: "Market intelligence",
+    oneLine: "Know who your customers are before you spend on reaching them.",
     description:
-      "Research into markets, demographics, customer segments, infrastructure, commercial activity, competition and adoption barriers, built on sourced data and local enquiry.",
+      "Sector-specific research into customers, digital access, financial behaviour, competition and adoption barriers, built on sourced data and field interviews. We tell you what the evidence shows and where it runs out.",
     services: [
-      { name: "Market assessments", detail: "A structured view of a state or region for your product: who the customers are, what infrastructure exists and what stands in the way of adoption." },
-      { name: "Customer segmentation", detail: "Who buys, who influences the purchase and how each group is best reached." },
-      { name: "Competitive and channel mapping", detail: "Who already serves your customers, and through which channels." },
-      { name: "Adoption barrier research", detail: "Field research into the trust, cost, access and language barriers your product will meet." },
+      { name: "Market opportunity assessment", detail: "Which customers, which states and which channels, with every figure sourced and every assumption stated." },
+      { name: "Customer research", detail: "Interviews and field research with the customers you want to reach, in their language." },
+      { name: "Competitor and channel mapping", detail: "Who already serves your customers, how, and at what price." },
+      { name: "Adoption barrier research", detail: "The trust, cost, access and language barriers your product will meet, and how to lower them." },
     ],
   },
   {
-    slug: "network",
-    name: "Connectly Network",
-    oneLine: "Meet the people who make a market work.",
+    slug: "entry",
+    name: "Market entry",
+    oneLine: "Get the right introductions and a launch plan that fits the market.",
     description:
-      "Introductions to local representatives, organisations, potential partners, communities and distribution channels across Northern Nigeria.",
+      "Entry strategy, local partnerships and distribution: the relationships and decisions that decide whether a launch is accepted.",
     services: [
-      { name: "Local partnerships", detail: "Identifying and introducing businesses and organisations that can carry or co-deliver your product." },
-      { name: "Distribution channels", detail: "Routes to market through agents, retailers, associations and institutions." },
-      { name: "Community engagement", detail: "Working with community leaders and groups so your product is introduced the right way." },
-      { name: "Local representation", detail: "People on the ground who can represent your company where you have no office yet." },
+      { name: "Entry strategy", detail: "Where to start, who to reach first, what to change in your offer, and how to measure the pilot." },
+      { name: "Local partnerships", detail: "Introductions to businesses, associations and institutions that already serve your customers." },
+      { name: "Distribution channels", detail: "Agents, retailers, cooperatives and community networks that can carry your product." },
+      { name: "Local representation", detail: "People on the ground who represent your company before you open an office." },
     ],
   },
   {
-    slug: "activation",
-    name: "Connectly Activation",
-    oneLine: "Turn an entry plan into customers.",
+    slug: "acquisition",
+    name: "Customer acquisition",
+    oneLine: "Turn the plan into customers, operators and revenue.",
     description:
-      "Execution of market entry: customer acquisition, onboarding, localisation, partnerships and regional operations.",
+      "Field and community-led acquisition, onboarding and day-to-day operations, run with you until your own regional team is ready.",
     services: [
-      { name: "Customer acquisition", detail: "Field and community-led campaigns to find and sign up your first customers in a new market." },
-      { name: "Onboarding and recruitment", detail: "Recruiting and onboarding customers, agents or operators, such as drivers, merchants or field staff." },
-      { name: "Localisation", detail: "Adapting product messaging, materials and support for local languages and expectations." },
-      { name: "Regional operations", detail: "Running the day-to-day of a launch while you build your own team in the region." },
+      { name: "Customer acquisition campaigns", detail: "In-market campaigns to sign up and activate your first customers." },
+      { name: "Agent and operator recruitment", detail: "Recruiting and onboarding agents, merchants, drivers or field staff." },
+      { name: "Localisation", detail: "Messaging, onboarding and support in Hausa and other local languages." },
+      { name: "Launch operations", detail: "Running the launch on the ground and reporting what works." },
     ],
   },
+];
+
+/** Customer groups companies reach through Connectly. Descriptions, not market-size claims. */
+export const SEGMENTS = [
+  { name: "Traders and small businesses", detail: "Market traders, shop owners and small manufacturers in the region’s commercial centres and markets." },
+  { name: "Young consumers", detail: "Students and young adults adopting phones, payments, learning and entertainment services." },
+  { name: "Farmers and cooperatives", detail: "Farming households, cooperatives, aggregators and the input dealers who serve them." },
+  { name: "Households", detail: "Families buying energy, health, education and financial products, often through someone they trust." },
+  { name: "Operators and agents", detail: "Drivers, agents and merchants who need to be recruited before end customers can be reached." },
+  { name: "Institutions", detail: "Schools, clinics, associations and public bodies that can anchor adoption in a community." },
 ];
 
 export const ENQUIRY_TYPES = [
@@ -139,10 +148,9 @@ export const TEAM: TeamMember[] = [
 ];
 
 export const HOW_IT_WORKS = [
-  { title: "Tell us what you’re taking north", detail: "Your product, your customers and what a good first year looks like. The Opportunity Explorer is a quick way to start." },
-  { title: "Understand the market", detail: "Connectly Intelligence builds a sourced picture of the states that fit, and names the data gaps instead of hiding them." },
-  { title: "Choose where to start", detail: "We agree a first state or city, the customers to reach first and what success looks like for the pilot." },
-  { title: "Build local relationships", detail: "Connectly Network introduces the partners, representatives and channels the plan depends on." },
-  { title: "Launch and acquire customers", detail: "Connectly Activation runs acquisition, onboarding and day-to-day operations on the ground." },
-  { title: "Learn and expand", detail: "We review what the pilot taught us and plan the next state with real results, not assumptions." },
+  { title: "Assess the opportunity", detail: "Start with the Market Opportunity Assessment, then a deeper review of your customers, sector and target states." },
+  { title: "Choose where to start", detail: "Agree the first state or city, the first customers and the measures that will tell you the pilot worked." },
+  { title: "Build local relationships", detail: "Partners, associations and distribution channels that already reach your customers." },
+  { title: "Launch and acquire customers", detail: "Field acquisition, onboarding and operations, run with you on the ground." },
+  { title: "Learn, then expand", detail: "Review the pilot’s results and take the next state with evidence of your own." },
 ];

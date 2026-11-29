@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
-      <PageHeader title="Industries" intro="Every sector meets Northern Nigeria differently. Each page sets out the questions a company in that sector needs to answer, and how our three capabilities help." />
+      <PageHeader title="Industries" intro="Each sector needs different evidence. A fintech company needs account ownership and phone-based payments; a healthtech company needs health service use. Each page shows the sourced indicators for that sector, the questions to answer and how we help." />
       <Section labelledBy="list">
         <h2 id="list" className="sr-only">
           Sectors

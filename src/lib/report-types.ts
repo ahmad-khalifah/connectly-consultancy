@@ -1,5 +1,5 @@
-// Shared shape for tool reports. Every item says what kind of statement it is, so the page can
-// show sourced facts, assumptions, recommendations, data gaps and AI text differently.
+// Shared shape for assessment reports. Every item says what kind of statement it is, so the page
+// can show sourced facts, assumptions, recommendations, data gaps and AI text differently.
 
 export type ItemKind = "fact" | "assumption" | "recommendation" | "gap" | "ai";
 
@@ -8,8 +8,12 @@ export interface ItemSource {
   url: string;
   period: string;
   coverage: string;
+  measures: string;
+  denominator: string;
   measurement: string;
   verification: string;
+  /** For derived figures: how the number was calculated. */
+  method?: string;
 }
 
 export interface ReportItem {
@@ -27,7 +31,7 @@ export interface ReportSection {
 
 export const KIND_LABELS: Record<ItemKind, string> = {
   fact: "Sourced fact",
-  assumption: "Assumption to test",
+  assumption: "Assumption",
   recommendation: "Recommendation",
   gap: "Data gap",
   ai: "AI-generated",

@@ -10,8 +10,6 @@ export interface Industry {
   summary: string;
   questions: string[];
   support: { capability: CapabilitySlug; detail: string }[];
-  /** Indicators most relevant to the sector (ids from data/indicators.ts). */
-  indicators: string[];
   /** Case study slugs, only for real engagements. */
   experience?: string[];
 }
@@ -29,10 +27,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Mapping customer segments, existing financial touchpoints and adoption barriers state by state." },
-      { capability: "network", detail: "Introductions to merchant associations, agent networks and community groups." },
-      { capability: "activation", detail: "Agent recruitment, merchant onboarding and field acquisition campaigns." },
+      { capability: "entry", detail: "Introductions to merchant associations, agent networks and community groups." },
+      { capability: "acquisition", detail: "Agent recruitment, merchant onboarding and field acquisition campaigns." },
     ],
-    indicators: ["financial-inclusion", "mobile-connectivity", "population-2006", "commercial-activity"],
   },
   {
     slug: "healthtech",
@@ -46,10 +43,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Facility, connectivity and demographic context for target states, with data gaps named." },
-      { capability: "network", detail: "Introductions to facility operators, pharmacies and community organisations." },
-      { capability: "activation", detail: "Onboarding facilities and community-level awareness for patient-facing products." },
+      { capability: "entry", detail: "Introductions to facility operators, pharmacies and community organisations." },
+      { capability: "acquisition", detail: "Onboarding facilities and community-level awareness for patient-facing products." },
     ],
-    indicators: ["health-facilities", "population-2006", "internet-access", "urban-rural"],
   },
   {
     slug: "edtech",
@@ -63,10 +59,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Institution mapping and connectivity context for the states you are considering." },
-      { capability: "network", detail: "Introductions to school proprietors, associations and institutions." },
-      { capability: "activation", detail: "School onboarding, teacher engagement and learner acquisition." },
+      { capability: "entry", detail: "Introductions to school proprietors, associations and institutions." },
+      { capability: "acquisition", detail: "School onboarding, teacher engagement and learner acquisition." },
     ],
-    indicators: ["education-institutions", "age-distribution", "internet-access", "mobile-connectivity"],
   },
   {
     slug: "agritech",
@@ -80,10 +75,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Value-chain and seasonal context for target states, drawn from survey and field research." },
-      { capability: "network", detail: "Introductions to cooperatives, aggregators and farmer associations." },
-      { capability: "activation", detail: "Farmer recruitment and onboarding through trusted local channels." },
+      { capability: "entry", detail: "Introductions to cooperatives, aggregators and farmer associations." },
+      { capability: "acquisition", detail: "Farmer recruitment and onboarding through trusted local channels." },
     ],
-    indicators: ["agricultural-activity", "population-2006", "land-area", "transport-infrastructure"],
   },
   {
     slug: "mobility",
@@ -97,10 +91,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Route, hub and operator context for the cities you are considering." },
-      { capability: "network", detail: "Introductions to transport associations and community leaders." },
-      { capability: "activation", detail: "Operator and driver recruitment, screening support and onboarding." },
+      { capability: "entry", detail: "Introductions to transport associations and community leaders." },
+      { capability: "acquisition", detail: "Operator and driver recruitment, screening support and onboarding." },
     ],
-    indicators: ["transport-infrastructure", "population-2006", "population-density-2006"],
     experience: ["tricycle-financing-driver-recruitment"],
   },
   {
@@ -115,10 +108,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Customer, payment and logistics context for target cities." },
-      { capability: "network", detail: "Introductions to trader associations, logistics operators and market leaders." },
-      { capability: "activation", detail: "Seller onboarding and buyer acquisition campaigns." },
+      { capability: "entry", detail: "Introductions to trader associations, logistics operators and market leaders." },
+      { capability: "acquisition", detail: "Seller onboarding and buyer acquisition campaigns." },
     ],
-    indicators: ["internet-access", "financial-inclusion", "commercial-activity", "transport-infrastructure"],
   },
   {
     slug: "telecommunications",
@@ -132,10 +124,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Demand and infrastructure context for target states, with sourced connectivity data where it exists." },
-      { capability: "network", detail: "Introductions to institutions, community leaders and resellers." },
-      { capability: "activation", detail: "Customer acquisition and reseller onboarding." },
+      { capability: "entry", detail: "Introductions to institutions, community leaders and resellers." },
+      { capability: "acquisition", detail: "Customer acquisition and reseller onboarding." },
     ],
-    indicators: ["mobile-connectivity", "internet-access", "population-2006", "urban-rural"],
   },
   {
     slug: "clean-energy",
@@ -149,10 +140,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Customer and settlement context for target areas." },
-      { capability: "network", detail: "Introductions to community leaders, installers and distribution partners." },
-      { capability: "activation", detail: "Customer acquisition, agent recruitment and onboarding." },
+      { capability: "entry", detail: "Introductions to community leaders, installers and distribution partners." },
+      { capability: "acquisition", detail: "Customer acquisition, agent recruitment and onboarding." },
     ],
-    indicators: ["urban-rural", "financial-inclusion", "population-2006", "agricultural-activity"],
   },
   {
     slug: "smes-and-commerce",
@@ -166,10 +156,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     support: [
       { capability: "intelligence", detail: "Business cluster and commercial context for target cities." },
-      { capability: "network", detail: "Introductions to market leaders and trade associations." },
-      { capability: "activation", detail: "Merchant acquisition and onboarding, in market." },
+      { capability: "entry", detail: "Introductions to market leaders and trade associations." },
+      { capability: "acquisition", detail: "Merchant acquisition and onboarding, in market." },
     ],
-    indicators: ["commercial-activity", "financial-inclusion", "population-2006", "mobile-connectivity"],
   },
 ];
 

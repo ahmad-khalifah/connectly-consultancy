@@ -54,7 +54,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Driver recruitment: finding and recruiting drivers for the company's tricycle financing programme.",
       "Operational support: supporting the company's operations on the ground as it started up.",
     ],
-    capabilities: ["network", "activation"],
+    capabilities: ["entry", "acquisition"],
     results: [],
     published: true,
   },

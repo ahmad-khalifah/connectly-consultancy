@@ -56,7 +56,7 @@ export function notificationEmail(e: EnquiryInput, id: string | null) {
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#52605b;vertical-align:top">${k}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`)
     .join("");
   const link = id ? `<p><a href="${SITE_URL}/admin/enquiries/${id}" style="color:#0e3b2e">Open in the admin dashboard</a></p>` : `<p style="color:#8a4b00">Not stored: the database is not configured.</p>`;
-  const tool = e.tool ? `<h3 style="margin:24px 0 8px">Attached ${e.tool.name === "opportunity-explorer" ? "Opportunity Explorer report" : "Readiness Assessment"}</h3><pre style="white-space:pre-wrap;font-size:13px;background:#f5f3ee;padding:12px;border-radius:6px">${escapeHtml(e.tool.summary)}</pre>` : "";
+  const tool = e.tool ? `<h3 style="margin:24px 0 8px">Attached Market Opportunity Assessment</h3><pre style="white-space:pre-wrap;font-size:13px;background:#f5f3ee;padding:12px;border-radius:6px">${escapeHtml(e.tool.summary)}</pre>` : "";
   const html = layout(
     `<h2 style="margin:0 0 16px">New enquiry: ${escapeHtml(typeLabel(e.type))}</h2><table role="presentation">${table}</table><h3 style="margin:24px 0 8px">Message</h3><p style="white-space:pre-wrap">${escapeHtml(e.message)}</p>${tool}${link}`,
   );

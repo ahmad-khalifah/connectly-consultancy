@@ -3,9 +3,8 @@
 
 Input:  data/raw/geoBoundaries-NGA-ADM1.geojson  (GRID3 state boundaries, CC BY 4.0,
         distributed by geoBoundaries gbOpen, build Dec 12 2023)
-Output: public/geo/northern-states.geojson      simplified polygons for MapLibre
-        src/data/generated/state-shapes.json     projected SVG paths for static maps
-        src/data/generated/state-derived.json    land area and shared borders, with provenance
+Output: src/data/generated/state-derived.json    shared borders (used to suggest neighbouring
+        states in the market assessment), with provenance. Not displayed as statistics.
 
 Everything written here is *derived* from the boundary file. Nothing is typed in by hand.
 Requires: pip install shapely pyproj
@@ -16,13 +15,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from datetime import date
 from pathlib import Path
 
 from pyproj import Geod
-from shapely.geometry import mapping, shape
-from shapely.ops import unary_union
+from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "geoBoundaries-NGA-ADM1.geojson"
@@ -61,14 +58,6 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def round_coords(obj, nd=4):
-    if isinstance(obj, (list, tuple)):
-        if obj and isinstance(obj[0], (int, float)):
-            return [round(obj[0], nd), round(obj[1], nd)]
-        return [round_coords(o, nd) for o in obj]
-    return obj
-
-
 def main() -> None:
     data = json.loads(RAW.read_text())
     feats = {f["properties"]["shapeName"]: f for f in data["features"]}
@@ -103,60 +92,8 @@ def main() -> None:
             "bbox": [round(v, 3) for v in g.bounds],
         }
 
-    # --- web polygons ----------------------------------------------------------------
-    web_features = []
-    for src_name, (slug, name, region) in NORTH.items():
-        simple = geoms[slug].simplify(0.006, preserve_topology=True)
-        web_features.append(
-            {
-                "type": "Feature",
-                "id": slug,
-                "properties": {"slug": slug, "name": name, "region": region},
-                "geometry": {
-                    "type": mapping(simple)["type"],
-                    "coordinates": round_coords(mapping(simple)["coordinates"]),
-                },
-            }
-        )
-    (ROOT / "public" / "geo").mkdir(parents=True, exist_ok=True)
-    (ROOT / "public" / "geo" / "northern-states.geojson").write_text(
-        json.dumps({"type": "FeatureCollection", "features": web_features}, separators=(",", ":"))
-    )
-
-    # --- projected SVG paths ---------------------------------------------------------
-    union = unary_union(list(geoms.values()))
-    minx, miny, maxx, maxy = union.bounds
-    lat0 = math.radians((miny + maxy) / 2)
-    kx = math.cos(lat0)
-    width = 1000.0
-    scale = width / ((maxx - minx) * kx)
-    height = (maxy - miny) * scale
-
-    def project(x, y):
-        return ((x - minx) * kx * scale, (maxy - y) * scale)
-
-    def ring_path(coords):
-        pts = [project(x, y) for x, y in coords]
-        return "M" + "L".join(f"{px:.1f} {py:.1f}" for px, py in pts) + "Z"
-
-    shapes = []
-    for src_name, (slug, name, region) in NORTH.items():
-        simple = geoms[slug].simplify(0.012, preserve_topology=True)
-        polys = [simple] if simple.geom_type == "Polygon" else list(simple.geoms)
-        d = ""
-        for p in polys:
-            d += ring_path(p.exterior.coords)
-            for hole in p.interiors:
-                d += ring_path(hole.coords)
-        c = geoms[slug].representative_point()
-        cx, cy = project(c.x, c.y)
-        shapes.append({"slug": slug, "name": name, "region": region, "d": d, "label": [round(cx, 1), round(cy, 1)]})
-
     out_dir = ROOT / "src" / "data" / "generated"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "state-shapes.json").write_text(
-        json.dumps({"viewBox": [0, 0, round(width), round(height)], "shapes": shapes}, separators=(",", ":"))
-    )
     (out_dir / "state-derived.json").write_text(
         json.dumps(
             {

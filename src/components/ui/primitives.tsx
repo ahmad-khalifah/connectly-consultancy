@@ -95,7 +95,7 @@ export function Notice({ children, tone = "info" }: { children: ReactNode; tone?
   return <div className={`rounded-md border px-4 py-3 text-sm ${t}`}>{children}</div>;
 }
 
-export function ContactBand({ title = "Planning a move into Northern Nigeria?", intro = "Tell us what you’re building and where you want to grow. We’ll come back to you with a view on where to start." }: { title?: string; intro?: string }) {
+export function ContactBand({ title = "Ready to reach customers in Northern Nigeria?", intro = "Tell us what you’re building and who you want to reach. We’ll come back with a practical view on where to start." }: { title?: string; intro?: string }) {
   return (
     <section className="bg-brand py-16 text-cream sm:py-20" aria-labelledby="contact-band">
       <Container className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr]">
@@ -107,9 +107,9 @@ export function ContactBand({ title = "Planning a move into Northern Nigeria?", 
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <ButtonLink href="/contact" variant="accent">
-            Discuss your expansion
+            Talk to our team
           </ButtonLink>
-          <ButtonLink href="/market-opportunity-explorer" variant="ghost">
+          <ButtonLink href="/market-opportunities" variant="ghost">
             Explore market opportunities
           </ButtonLink>
         </div>

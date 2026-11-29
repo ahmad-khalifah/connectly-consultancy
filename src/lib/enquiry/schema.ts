@@ -30,7 +30,7 @@ export const enquirySchema = z.object({
   consent: z.literal(true, { message: "Please agree so we can reply to you." }),
   tool: z
     .object({
-      name: z.enum(["opportunity-explorer", "readiness-assessment"]),
+      name: z.enum(["market-opportunity-assessment"]),
       summary: clean(20_000),
     })
     .optional(),

@@ -6,34 +6,39 @@ Connectly Intelligence; it shares no code or data with either.
 
 | | |
 | --- | --- |
-| Pages | Home, About, Solutions, Industries (9 sector pages), Markets (region overview and 20 state profiles), Intelligence dashboard, Market Opportunity Explorer, Expansion Readiness Assessment, Insights, Case studies, Team, Contact, Data and methodology, Privacy |
-| Tools | Opportunity Explorer (report sections A–K), Readiness Assessment (six-dimension rubric), MapLibre dashboard |
-| Backend | Enquiry API with validation, spam protection and rate limiting; Postgres storage; Resend notification and confirmation emails; admin dashboard |
-| Stack | Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, MapLibre GL, PostgreSQL (PostGIS optional), Resend, Zod, Vitest |
-| Cost | ₦0 by default: no paid map tiles, fonts or APIs. Database, email and hosting can all run on free tiers. AI is off unless configured. |
+| Pages | Home, Solutions, Industries (9 sector pages with sector data), Market Opportunities (regional comparison by sector), Market Opportunity Assessment, About Us (experience and team), Contact, Privacy |
+| Tools | Market Opportunity Assessment (eleven report sections), regional comparison by sector and region |
+| Backend | Assessment API; enquiry API with validation, spam protection and rate limiting; Postgres storage; Resend notification and confirmation emails; admin dashboard |
+| Stack | Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, PostgreSQL (PostGIS optional), Resend, Zod, Vitest |
+| Cost | ₦0 by default: no paid tiles, fonts or APIs. Database, email and hosting can all run on free tiers. AI is off unless configured. |
 
-## Ground rules for data
+## Data display policy
 
-Every figure carries its source, date, coverage, measurement type (census, survey,
-projection, modelled, derived…) and verification status. Missing data is shown as "Data
-unavailable", never filled in. National figures are labelled national and never shown as a
-state's. See `/methodology` on the site and `src/data/`.
+A figure is shown only if it has a source, reference period, publication date, geographic
+coverage, a definition and a population denominator (`checkPublishable` in
+`src/lib/evidence.ts`). Missing figures are left out and named in a "Not shown yet" list,
+never shown as zero, N/A or an estimate. National figures are always labelled "Nigeria" and
+never shown as regional or state figures. Places are sorted only when every place being
+compared has a figure from the same source. SIM subscriptions, phone owners, smartphone
+owners, internet subscriptions and internet users are separate indicators. The assessment
+never turns population into a number of customers. Full audit: [docs/data-audit.md](docs/data-audit.md).
 
-Currently loaded:
+Loaded datasets (`src/data/evidence/`):
 
-| Indicator | Level | Source | Status |
-| --- | --- | --- | --- |
-| Population, 2006 census | 19 states + FCT | NPC, via a secondary copy | Secondary copy; 3 states cross-checked |
-| Land area, shared borders | 19 states + FCT | Computed from GRID3 boundaries (CC BY 4.0) | Computed, reproducible |
-| Population density 2006 | 19 states + FCT | Derived from the two above | Computed |
-| Local government areas | 19 states + FCT | Constitution, First Schedule | Pending second review |
-| Age structure, 2022 projection | National only | NBS Demographic Statistics Bulletin 2022 | Verified against the PDF |
+| Source | Level | Used for |
+| --- | --- | --- |
+| NDHS 2024 Key Indicators Report (SR294) | National; state table | Phones, smartphones, internet, literacy (women 15–49); finance and health by state |
+| EFInA Access to Financial Services 2023 | National; North West and North East | Financial inclusion and exclusion (adults 18+) |
+| World Bank Global Findex 2025 | National | Account and mobile money account ownership |
+| NCC industry statistics, September 2026 (via secondary report) | National | Active mobile lines, internet subscriptions, broadband penetration |
+| ITU (via FRED) | National | Share of the population using the internet |
+| NBS Demographic Statistics Bulletin 2022 | National | Projected population by age |
 
-Everything else the brief lists (connectivity, financial inclusion, health and education
-facilities, commercial, agricultural and transport indicators, urban/rural, state
-projections) is catalogued with candidate sources in `src/data/indicators.ts` and shows as
-unavailable until loaded. To add a dataset: add the source to `src/data/sources.ts`, then
-its observations to `src/data/observations.ts`; the pages, dashboard and tools pick it up.
+Each value has a verification status: cross-checked, transcribed ("Awaiting manual check"),
+or secondary. `NEXT_PUBLIC_DATA_MIN_STATUS` (`any` | `cross-checked` | `verified`) hides
+anything below the chosen status. To add data: add the source to `sources.ts`, the indicator
+definition to `indicators.ts` and the values to `observations.ts`; pages pick it up and
+`tests/evidence.test.ts` checks it.
 
 ## Quick start
 
@@ -45,7 +50,7 @@ cp .env.example .env.local      # everything is optional for local browsing
 npm run dev                     # http://localhost:3000
 ```
 
-The site, tools and dashboard work with no configuration. Enquiries need a database or
+The site and assessment work with no configuration. Enquiries need a database or
 email (or both); the admin dashboard needs the admin variables.
 
 ### Database
@@ -78,7 +83,7 @@ configured.
 
 `AI_PROVIDER=none` is the default and the tools are fully rule-based. With `gemini` (free
 tier key from a Google Cloud project without billing), `ollama` or `openai-compatible`, the
-Opportunity Explorer adds a two-sentence restatement of the visitor's own product
+Market Opportunity Assessment adds a short restatement of the visitor's own product
 description, labelled "AI-generated". Output containing any figure is discarded. AI is never
 used to produce market statistics, and no provider is required.
 
@@ -91,7 +96,7 @@ used to produce market statistics, and no provider is required.
 | `TEST_DATABASE_URL=... npm test` | Also runs the Postgres integration tests (use a disposable database) |
 | `npm run db:migrate` | Apply database migrations |
 | `npm run admin:hash -- 'pw'` | Hash an admin password |
-| `npm run data:build` | Rebuild map shapes, areas and borders from `data/raw` (needs `pip install shapely pyproj`) |
+| `npm run data:build` | Rebuild state areas and shared borders from `data/raw` (needs `pip install shapely pyproj`) |
 
 ## Security
 
@@ -129,12 +134,12 @@ in `src/content/company.ts`).
 ```
 src/app/(site)/      public pages            src/app/admin/        admin dashboard
 src/app/api/         enquiries, tools, admin src/proxy.ts          admin route gate
-src/content/         company, team, industries, case studies, insights (editable copy)
-src/data/            geography, sources, indicators, observations, generated geo data
-src/lib/             indicators, explorer and readiness engines, AI providers, email, server helpers
-src/components/      layout, UI, maps, charts, forms, tools
+src/content/         company, team, industries, case studies (editable copy)
+src/data/            geography, sector configurations, evidence/ (sources, indicators, observations)
+src/lib/             evidence gate, assessment engine, AI providers, email, server helpers
+src/components/      layout, UI, evidence displays, forms, assessment
 db/                  migrations (core) and optional PostGIS schema
-scripts/             geo build, migrations, password hashing, MapLibre worker copy
+scripts/             borders build, migrations, password hashing
 data/raw/            GRID3 boundary source file and metadata
 docs/                architecture, email/DNS setup, brand assets
 tests/               unit tests and Postgres integration tests

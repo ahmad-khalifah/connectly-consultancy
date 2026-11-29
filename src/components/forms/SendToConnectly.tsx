@@ -15,7 +15,7 @@ export function SendToConnectly({
   summary,
   defaultMessage,
 }: {
-  tool: "opportunity-explorer" | "readiness-assessment";
+  tool: "market-opportunity-assessment";
   type: string;
   company: string;
   summary: string;
