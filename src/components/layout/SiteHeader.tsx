@@ -12,11 +12,13 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
-  // Close menus after navigation.
-  useEffect(() => {
+  // Close menus after navigation (state adjusted during render, as React recommends).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setOpen(false);
     setOpenMenu(null);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open && !openMenu) return;

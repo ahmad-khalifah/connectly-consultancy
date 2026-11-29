@@ -4,8 +4,6 @@ import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
 
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { COMPANY } from "@/content/company";
 import { SITE_URL } from "@/lib/site";
 
@@ -57,11 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-NG">
       <body className="flex min-h-dvh flex-col antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c") }} />
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

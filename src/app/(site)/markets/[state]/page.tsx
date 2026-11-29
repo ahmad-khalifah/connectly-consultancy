@@ -82,7 +82,7 @@ export default async function StatePage({ params }: PageProps<"/markets/[state]"
           </div>
           <aside className="space-y-10 lg:pt-14">
             <div>
-              <NorthMap focusState={s.slug} labels={false} className="w-full" title={`${displayName(s)} highlighted on a map of Northern Nigeria`} />
+              <NorthMap focusState={s.slug} labels={false} linked={false} className="w-full" title={`${displayName(s)} highlighted on a map of Northern Nigeria`} />
             </div>
             <div>
               <h2 className="text-lg font-semibold">Shared borders</h2>

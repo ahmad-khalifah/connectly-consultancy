@@ -50,7 +50,7 @@ export default function MarketsPage() {
                 {r.name}
               </h2>
               <p className="mt-4 text-muted">{r.summary}</p>
-              <NorthMap focusRegion={r.slug} labels={false} className="mt-8 w-full max-w-sm" title={`${r.name} highlighted on a map of Northern Nigeria`} />
+              <NorthMap focusRegion={r.slug} labels={false} linked={false} className="mt-8 w-full max-w-sm" title={`${r.name} highlighted on a map of Northern Nigeria`} />
             </div>
             <div className="overflow-x-auto">
               <table className="tabular w-full min-w-[520px] text-left text-sm">

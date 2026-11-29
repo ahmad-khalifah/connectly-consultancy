@@ -22,7 +22,6 @@ export default async function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", fontFamily: "Figtree", padding: 64 }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 560 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} width={276} height={64} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 62, lineHeight: 1.05, color: "#0e3b2e", letterSpacing: -1.5 }}>Expand into Northern Nigeria with confidence.</div>

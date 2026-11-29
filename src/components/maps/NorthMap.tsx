@@ -29,8 +29,7 @@ interface Props {
 export function NorthMap({ focusRegion, focusState, labels = true, animate = false, linked = true, className = "", title = "Map of Northern Nigeria by region" }: Props) {
   const [, , w, h] = shapes.viewBox;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={`${animate ? "map-draw" : ""} ${className}`} role="img" aria-labelledby="north-map-title">
-      <title id="north-map-title">{title}</title>
+    <svg viewBox={`0 0 ${w} ${h}`} className={`${animate ? "map-draw" : ""} ${className}`} role={linked ? "group" : "img"} aria-label={title}>
       {shapes.shapes.map((s) => {
         const region = s.region as RegionSlug;
         const dim = (focusRegion && region !== focusRegion) || (focusState && s.slug !== focusState);

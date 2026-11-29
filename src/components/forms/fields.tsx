@@ -51,7 +51,7 @@ export function ChoiceGroup({
   required?: boolean;
   columns?: 1 | 2 | 3;
 }) {
-  const cols = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3" }[columns];
+  const cols = { 1: "", 2: "sm:grid-cols-2", 3: "grid-cols-2 lg:grid-cols-3" }[columns];
   return (
     <fieldset aria-describedby={describedBy(name, hint, error)}>
       <legend className="font-medium text-ink">

@@ -106,7 +106,7 @@ export default function MethodologyPage() {
           </table>
         </div>
         <p className="mt-6 text-sm text-muted">
-          Questions about a figure? <Link href="/contact" className="text-pine hover:underline">Contact us</Link>.
+          Questions about a figure? <Link href="/contact" className="text-pine underline">Contact us</Link>.
         </p>
       </Section>
     </>

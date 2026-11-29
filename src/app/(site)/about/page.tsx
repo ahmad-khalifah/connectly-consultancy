@@ -36,7 +36,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <NorthMap className="mx-auto w-full max-w-lg" labels={false} title="Northern Nigeria, the region Connectly works in" />
+          <NorthMap className="mx-auto w-full max-w-lg" labels={false} linked={false} title="Northern Nigeria, the region Connectly works in" />
         </div>
       </Section>
       <Section tone="mist" labelledBy="how-we-work">
