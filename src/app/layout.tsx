@@ -1,5 +1,4 @@
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
+import "@fontsource-variable/figtree";
 import "@fontsource-variable/inter";
 import "./globals.css";
 
@@ -41,7 +40,7 @@ const ORG_JSON_LD = {
   name: COMPANY.legalName,
   alternateName: "Connectly",
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/connectly-logo-horizontal.svg`,
+  logo: `${SITE_URL}/brand/connectly-horizontal.png`,
   description: COMPANY.positioning,
   address: {
     "@type": "PostalAddress",

@@ -13,7 +13,7 @@ export function BarList({
   format,
   highlight,
   caption,
-  color = "var(--color-indigo)",
+  color = "var(--color-pine)",
 }: {
   data: BarDatum[];
   format: (v: number) => string;

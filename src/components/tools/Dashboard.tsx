@@ -27,7 +27,7 @@ const DashboardMap = dynamic(() => import("@/components/maps/DashboardMap"), {
 
 type Scope = "all" | RegionSlug;
 const BBOX = derived.states as Record<string, { bbox: number[] }>;
-const SEQ = ["#e3e6f2", "#b6bdde", "#8792c4", "#5464a3", "#22306b"];
+const SEQ = ["#e3ede8", "#b5cfc3", "#7fa392", "#3f6f5d", "#0e3b2e"];
 
 function boundsFor(slugs: string[]): [number, number, number, number] {
   const b = slugs.map((s) => BBOX[s].bbox);
@@ -92,7 +92,7 @@ export function Dashboard({ initialState }: { initialState?: string }) {
                 setScope(k);
                 if (selected && k !== "all" && getState(selected)?.region !== k) setSelected(null);
               }}
-              className={`whitespace-nowrap rounded px-3 py-1.5 text-sm font-medium ${scope === k ? "bg-indigo text-white" : "text-ink hover:bg-mist"}`}
+              className={`whitespace-nowrap rounded px-3 py-1.5 text-sm font-medium ${scope === k ? "bg-pine text-white" : "text-ink hover:bg-mist"}`}
             >
               {label}
             </button>
@@ -228,7 +228,7 @@ export function Dashboard({ initialState }: { initialState?: string }) {
               </li>
             ))}
           </ul>
-          <Link href="/methodology" className="mt-4 inline-block text-sm text-indigo hover:underline">
+          <Link href="/methodology" className="mt-4 inline-block text-sm text-pine hover:underline">
             Sources and methodology
           </Link>
         </section>

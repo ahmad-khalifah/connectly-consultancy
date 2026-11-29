@@ -43,7 +43,7 @@ export default function AboutPage() {
         <SectionHeading id="how-we-work" title="How we work" />
         <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="border-l-2 border-gold pl-5">
+            <div key={p.title} className="border-l-2 border-accent pl-5">
               <h3 className="text-xl font-semibold">{p.title}</h3>
               <p className="mt-2 text-muted">{p.detail}</p>
             </div>

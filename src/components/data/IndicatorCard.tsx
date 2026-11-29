@@ -3,7 +3,7 @@ import { formatValue, type IndicatorResult } from "@/lib/indicators";
 
 const STATUS_TONE = {
   verified: "bg-good-soft text-good",
-  computed: "bg-indigo-soft text-indigo",
+  computed: "bg-pine-soft text-pine",
   secondary: "bg-warn-soft text-warn",
   "pending-review": "bg-warn-soft text-warn",
 } as const;
@@ -35,11 +35,11 @@ export function IndicatorCard({ result, compact = false }: { result: IndicatorRe
         <span className={`rounded px-1.5 py-0.5 ${STATUS_TONE[o.verification]}`}>{status.label}</span>
       </div>
       <details className="group mt-3 text-xs text-muted">
-        <summary className="cursor-pointer select-none text-indigo hover:underline">Source and method</summary>
+        <summary className="cursor-pointer select-none text-pine hover:underline">Source and method</summary>
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
           <dt className="font-medium text-ink">Source</dt>
           <dd>
-            <a href={source.url} className="text-indigo underline-offset-2 hover:underline" rel="noopener noreferrer" target="_blank">
+            <a href={source.url} className="text-pine underline-offset-2 hover:underline" rel="noopener noreferrer" target="_blank">
               {source.publisher}
             </a>
             , {source.title}

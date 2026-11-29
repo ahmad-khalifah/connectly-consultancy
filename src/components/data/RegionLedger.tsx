@@ -66,7 +66,7 @@ export function RegionLedger() {
           </>
         )}
         Population: {SOURCES["npc-census-2006"].publisher}, 2006 census (state totals from a secondary copy; see{" "}
-        <Link href="/methodology" className="text-indigo underline-offset-2 hover:underline">
+        <Link href="/methodology" className="text-pine underline-offset-2 hover:underline">
           methodology
         </Link>
         ). Land area: computed from {SOURCES["grid3-adm1"].publisher.split(",")[0]} boundaries. LGAs: Constitution, First Schedule (FCT area councils included). The census is the last full count; it is not a current population figure.

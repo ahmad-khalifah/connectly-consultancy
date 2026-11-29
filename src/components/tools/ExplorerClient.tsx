@@ -175,7 +175,7 @@ function ExplorerReportView({ report }: { report: ExplorerReport }) {
         <ol className="flex flex-wrap gap-2 text-sm">
           {report.sections.map((s) => (
             <li key={s.id}>
-              <a href={`#section-${s.id}`} className="inline-block rounded border border-line bg-paper px-2.5 py-1 hover:border-indigo">
+              <a href={`#section-${s.id}`} className="inline-block rounded border border-line bg-paper px-2.5 py-1 hover:border-pine">
                 {s.id}. {s.title}
               </a>
             </li>

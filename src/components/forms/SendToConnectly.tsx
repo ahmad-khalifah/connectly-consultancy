@@ -98,9 +98,9 @@ export function SendToConnectly({
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" name="consent" className="mt-1 accent-[var(--color-indigo)]" required />
+        <input type="checkbox" name="consent" className="mt-1 accent-[var(--color-pine)]" required />
         <span>
-          I agree that Connectly may store these details and contact me about this enquiry, as described in the <a href="/privacy" className="text-indigo underline">privacy notice</a>.
+          I agree that Connectly may store these details and contact me about this enquiry, as described in the <a href="/privacy" className="text-pine underline">privacy notice</a>.
         </span>
       </label>
       {errors.consent && <p className="text-sm font-medium text-bad">{errors.consent}</p>}

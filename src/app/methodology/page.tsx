@@ -32,10 +32,10 @@ export default function MethodologyPage() {
         <div className="max-w-3xl">
           <h2 id="rules" className="text-3xl font-semibold">Our rules</h2>
           <ul className="mt-6 space-y-4 text-lg">
-            <li className="border-l-2 border-gold pl-5">Every figure shows its source, the date it refers to, the area it covers, what kind of measurement it is and whether we have verified it.</li>
-            <li className="border-l-2 border-gold pl-5">Where we do not hold a reliable figure, we show “Data unavailable”. We do not fill gaps with guesses.</li>
-            <li className="border-l-2 border-gold pl-5">National figures are shown only as national context. We never present a national or state average as a figure for a smaller area.</li>
-            <li className="border-l-2 border-gold pl-5">In our tools, sourced facts, assumptions, recommendations and any AI-written text are labelled separately. AI is never used to produce statistics.</li>
+            <li className="border-l-2 border-accent pl-5">Every figure shows its source, the date it refers to, the area it covers, what kind of measurement it is and whether we have verified it.</li>
+            <li className="border-l-2 border-accent pl-5">Where we do not hold a reliable figure, we show “Data unavailable”. We do not fill gaps with guesses.</li>
+            <li className="border-l-2 border-accent pl-5">National figures are shown only as national context. We never present a national or state average as a figure for a smaller area.</li>
+            <li className="border-l-2 border-accent pl-5">In our tools, sourced facts, assumptions, recommendations and any AI-written text are labelled separately. AI is never used to produce statistics.</li>
           </ul>
         </div>
       </Section>
@@ -106,7 +106,7 @@ export default function MethodologyPage() {
           </table>
         </div>
         <p className="mt-6 text-sm text-muted">
-          Questions about a figure? <Link href="/contact" className="text-indigo hover:underline">Contact us</Link>.
+          Questions about a figure? <Link href="/contact" className="text-pine hover:underline">Contact us</Link>.
         </p>
       </Section>
     </>

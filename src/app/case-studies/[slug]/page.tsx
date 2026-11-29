@@ -36,7 +36,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             {industry && (
               <div>
                 <dt className="font-semibold">Sector</dt>
-                <dd><Link href={`/industries/${industry.slug}`} className="text-indigo hover:underline">{industry.name}</Link></dd>
+                <dd><Link href={`/industries/${industry.slug}`} className="text-pine hover:underline">{industry.name}</Link></dd>
               </div>
             )}
             <div>
@@ -54,7 +54,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <h2 className="mt-10 text-2xl font-semibold">What the work involved</h2>
             <ul className="mt-4 space-y-3">
               {c.work.map((w) => (
-                <li key={w} className="border-l-2 border-gold pl-4 text-ink/90">{w}</li>
+                <li key={w} className="border-l-2 border-accent pl-4 text-ink/90">{w}</li>
               ))}
             </ul>
             <h2 className="mt-10 text-2xl font-semibold">Results</h2>

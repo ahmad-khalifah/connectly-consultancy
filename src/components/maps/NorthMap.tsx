@@ -73,7 +73,7 @@ export function NorthMap({ focusRegion, focusState, labels = true, animate = fal
               className="font-sans"
               fontSize={s.slug === "fct" ? 13 : 16}
               fontWeight={600}
-              fill={dim ? "var(--color-muted)" : region === "north-central" ? "var(--color-ink)" : "#ffffff"}
+              fill={dim ? "var(--color-muted)" : region === "north-west" ? "#ffffff" : "var(--color-ink)"}
             >
               {s.slug === "fct" ? "FCT" : s.name}
             </text>

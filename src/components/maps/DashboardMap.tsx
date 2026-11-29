@@ -15,7 +15,7 @@ import { BOUNDARY_ATTRIBUTION } from "@/data/sources";
 
 const BASEMAP_URL = process.env.NEXT_PUBLIC_BASEMAP_STYLE_URL;
 const NO_DATA = "#e4e1e6";
-const PLAIN_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f4f3f6" } }] };
+const PLAIN_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f5f3ee" } }] };
 
 export interface Choropleth {
   values: Record<string, number>;
@@ -61,7 +61,7 @@ export default function DashboardMap(props: Props) {
     }
     if (lastFill.current !== choropleth) {
       lastFill.current = choropleth;
-      m.setPaintProperty("states-fill", "fill-color", choropleth ? fill(choropleth.stops, choropleth.colors) : "#d7dbea");
+      m.setPaintProperty("states-fill", "fill-color", choropleth ? fill(choropleth.stops, choropleth.colors) : "#d5e2dc");
     }
     const key = bounds?.join(",") ?? null;
     if (bounds && key !== lastBounds.current) {
@@ -97,13 +97,13 @@ export default function DashboardMap(props: Props) {
         m.on("error", (e) => console.warn("map", e.error?.message));
         m.on("load", () => {
           m.addSource("states", { type: "geojson", data: geo, promoteId: "slug" });
-          m.addLayer({ id: "states-fill", type: "fill", source: "states", paint: { "fill-color": "#d7dbea", "fill-opacity": ["case", ["boolean", ["feature-state", "dim"], false], 0.25, BASEMAP_URL ? 0.8 : 1] } });
+          m.addLayer({ id: "states-fill", type: "fill", source: "states", paint: { "fill-color": "#d5e2dc", "fill-opacity": ["case", ["boolean", ["feature-state", "dim"], false], 0.25, BASEMAP_URL ? 0.8 : 1] } });
           m.addLayer({ id: "states-line", type: "line", source: "states", paint: { "line-color": "#ffffff", "line-width": 1.2 } });
           m.addLayer({
             id: "states-selected",
             type: "line",
             source: "states",
-            paint: { "line-color": "#6b1420", "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, ["boolean", ["feature-state", "hover"], false], 2, 0] },
+            paint: { "line-color": "#e8742c", "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, ["boolean", ["feature-state", "hover"], false], 2, 0] },
           });
           let hovered: string | null = null;
           m.on("mousemove", "states-fill", (e) => {

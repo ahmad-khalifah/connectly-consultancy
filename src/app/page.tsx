@@ -55,25 +55,25 @@ export default function Home() {
       </Section>
 
       {/* B. Capabilities */}
-      <Section tone="indigo" labelledBy="capabilities">
+      <Section tone="pine" labelledBy="capabilities">
         <SectionHeading
           id="capabilities"
           light
           title="Three capabilities, one expansion partner"
           intro="We combine market intelligence, regional knowledge, technology, local networks and operational execution, so research leads straight into action."
         />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg bg-white/15 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-lg bg-cream/15 lg:grid-cols-3">
           {CAPABILITIES.map((c) => (
-            <article key={c.slug} className="flex flex-col bg-indigo-deep p-7 sm:p-8">
-              <h3 className="text-2xl font-semibold text-white">{c.name}</h3>
-              <p className="mt-2 font-display text-lg text-gold">{c.oneLine}</p>
-              <p className="mt-4 text-white/75">{c.description}</p>
-              <ul className="mt-6 space-y-2 border-t border-white/15 pt-5 text-sm text-white/90">
+            <article key={c.slug} className="flex flex-col bg-brand-deep p-7 sm:p-8">
+              <h3 className="text-2xl font-semibold text-cream">{c.name}</h3>
+              <p className="mt-2 font-display text-lg text-accent-light">{c.oneLine}</p>
+              <p className="mt-4 text-cream/75">{c.description}</p>
+              <ul className="mt-6 space-y-2 border-t border-cream/15 pt-5 text-sm text-cream/90">
                 {c.services.map((s) => (
                   <li key={s.name}>{s.name}</li>
                 ))}
               </ul>
-              <Link href={`/solutions#${c.slug}`} className="mt-auto pt-8 text-sm font-semibold text-white underline-offset-4 hover:underline">
+              <Link href={`/solutions#${c.slug}`} className="mt-auto pt-8 text-sm font-semibold text-accent-light underline-offset-4 hover:underline">
                 How {c.name.replace("Connectly ", "")} works
               </Link>
             </article>
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
             <SectionHeading id="experience" title="Practical experience on the ground" intro="Market access is won in the field. Here is an example of the work." />
             <article className="rounded-lg border border-line bg-paper p-7 sm:p-9">
-              <p className="text-sm font-medium text-gold-ink">Mobility and transportation</p>
+              <p className="text-sm font-medium text-accent-ink">Mobility and transportation</p>
               <h3 className="mt-2 text-2xl font-semibold">{caseStudy.title}</h3>
               <p className="mt-4 text-muted">{caseStudy.summary}</p>
               <ButtonLink href={`/case-studies/${caseStudy.slug}`} variant="secondary" className="mt-7">

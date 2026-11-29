@@ -1,11 +1,20 @@
-// The official Connectly logo, served unchanged from /public/brand. Never recolour, stretch
-// or place it on a dark background (see docs/brand/README.md).
+// The official Connectly logo files, served unchanged (resized only) from /public/brand.
+// Use the standard version on light backgrounds and the reverse version on dark green.
+// Originals: docs/brand/originals. Never recolour, stretch or redraw.
 
 /* eslint-disable @next/next/no-img-element */
-export function Logo({ className }: { className?: string }) {
-  return <img src="/brand/connectly-logo-horizontal.svg" alt="Connectly" width={468} height={85} className={className} />;
+export function Logo({ className, reverse = false }: { className?: string; reverse?: boolean }) {
+  return (
+    <img
+      src={reverse ? "/brand/connectly-horizontal-reverse.png" : "/brand/connectly-horizontal.png"}
+      alt="Connectly"
+      width={720}
+      height={167}
+      className={className}
+    />
+  );
 }
 
-export function Mark({ className }: { className?: string }) {
-  return <img src="/brand/connectly-mark.svg" alt="" aria-hidden width={100} height={100} className={className} />;
+export function Symbol({ className, reverse = false }: { className?: string; reverse?: boolean }) {
+  return <img src={reverse ? "/brand/connectly-symbol-reverse.png" : "/brand/connectly-symbol.png"} alt="" aria-hidden width={256} height={256} className={className} />;
 }

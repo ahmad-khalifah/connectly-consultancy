@@ -143,7 +143,7 @@ function LevelMeter({ level }: { level: 0 | 1 | 2 | 3 }) {
   return (
     <span className="flex gap-1" aria-hidden>
       {[1, 2, 3].map((n) => (
-        <span key={n} className={`h-2 w-7 rounded-sm ${n <= level ? "bg-indigo" : "bg-line"}`} />
+        <span key={n} className={`h-2 w-7 rounded-sm ${n <= level ? "bg-pine" : "bg-line"}`} />
       ))}
     </span>
   );

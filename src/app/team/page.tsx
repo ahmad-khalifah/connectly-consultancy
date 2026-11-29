@@ -25,7 +25,7 @@ function Profile({ m }: { m: TeamMember }) {
         {m.photo ? (
           <Image src={m.photo} alt={`${m.name}, ${m.title}`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
         ) : (
-          <div className="grid h-full place-items-center bg-[linear-gradient(160deg,var(--color-brand-soft),var(--color-indigo-soft))]">
+          <div className="grid h-full place-items-center bg-[linear-gradient(160deg,var(--color-brand-soft),var(--color-pine-soft))]">
             <span aria-hidden className="font-display text-6xl font-semibold text-brand/70">
               {initials(m.name)}
             </span>
@@ -34,7 +34,7 @@ function Profile({ m }: { m: TeamMember }) {
         )}
       </div>
       <h3 className="mt-5 text-xl font-semibold">{m.name}</h3>
-      <p className="text-sm font-medium text-gold-ink">{m.title}</p>
+      <p className="text-sm font-medium text-accent-ink">{m.title}</p>
       <p className="mt-3 text-muted">{m.bio}</p>
     </article>
   );

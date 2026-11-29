@@ -36,20 +36,20 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-mist">
+    <footer className="bg-brand-deep text-cream">
       <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <Logo className="h-7 w-auto" />
-            <p className="mt-4 max-w-xs text-sm text-muted">{COMPANY.positioning}</p>
-            <address className="mt-5 text-sm not-italic text-muted">
+            <Logo reverse className="h-8 w-auto" />
+            <p className="mt-4 max-w-xs text-sm text-cream/70">{COMPANY.positioning}</p>
+            <address className="mt-5 text-sm not-italic text-cream/70">
               {COMPANY.legalName}
               <br />
               {COMPANY.address.join(", ")}
               {COMPANY.email && (
                 <>
                   <br />
-                  <a className="text-indigo underline-offset-2 hover:underline" href={`mailto:${COMPANY.email}`}>
+                  <a className="text-accent-light underline-offset-2 hover:underline" href={`mailto:${COMPANY.email}`}>
                     {COMPANY.email}
                   </a>
                 </>
@@ -58,11 +58,11 @@ export function SiteFooter() {
           </div>
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h2 className="font-sans text-sm font-semibold text-ink">{col.title}</h2>
+              <h2 className="font-sans text-sm font-semibold text-cream">{col.title}</h2>
               <ul className="mt-3 space-y-2">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-muted hover:text-brand">
+                    <Link href={l.href} className="text-sm text-cream/70 hover:text-accent-light">
                       {l.label}
                     </Link>
                   </li>
@@ -71,7 +71,7 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-cream/15 pt-6 text-xs text-cream/70 sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {COMPANY.legalName}. <Link href="/privacy" className="underline-offset-2 hover:underline">Privacy notice</Link>
           </p>

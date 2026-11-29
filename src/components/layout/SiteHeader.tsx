@@ -39,7 +39,7 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         <Link href="/" className="shrink-0" aria-label="Connectly home">
-          <Logo className="h-7 w-auto" />
+          <Logo className="h-8 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

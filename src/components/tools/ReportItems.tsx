@@ -2,8 +2,8 @@ import { KIND_LABELS, type ItemKind, type ReportItem } from "@/lib/report-types"
 
 const KIND_STYLE: Record<ItemKind, string> = {
   fact: "bg-good-soft text-good",
-  assumption: "bg-gold-soft text-gold-ink",
-  recommendation: "bg-indigo-soft text-indigo",
+  assumption: "bg-accent-soft text-accent-ink",
+  recommendation: "bg-pine-soft text-pine",
   gap: "bg-mist text-muted",
   ai: "bg-brand-soft text-brand",
 };
@@ -33,9 +33,9 @@ export function ReportItems({ items }: { items: ReportItem[] }) {
           <p className="mt-2">{item.text}</p>
           {item.source && (
             <details className="mt-2 text-xs text-muted">
-              <summary className="cursor-pointer text-indigo hover:underline">Source and status</summary>
+              <summary className="cursor-pointer text-pine hover:underline">Source and status</summary>
               <p className="mt-1.5">
-                <a href={item.source.url} target="_blank" rel="noopener noreferrer" className="text-indigo hover:underline">
+                <a href={item.source.url} target="_blank" rel="noopener noreferrer" className="text-pine hover:underline">
                   {item.source.label}
                 </a>
                 . Date: {item.source.period}. Coverage: {item.source.coverage}. Type: {item.source.measurement}. Status: {item.source.verification}.

@@ -22,7 +22,7 @@ export default function CaseStudiesPage() {
           {items.map((c) => (
             <li key={c.slug}>
               <Link href={`/case-studies/${c.slug}`} className="group block h-full rounded-lg border border-line p-7 hover:border-brand">
-                <span className="text-sm font-medium text-gold-ink">{getIndustry(c.industry)?.name}</span>
+                <span className="text-sm font-medium text-accent-ink">{getIndustry(c.industry)?.name}</span>
                 <span className="mt-2 block font-display text-2xl font-semibold group-hover:text-brand">{c.title}</span>
                 <span className="mt-3 block text-muted">{c.summary}</span>
               </Link>

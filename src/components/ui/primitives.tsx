@@ -13,7 +13,7 @@ export function Section({
   labelledBy,
 }: {
   children: ReactNode;
-  tone?: "paper" | "mist" | "indigo" | "brand";
+  tone?: "paper" | "mist" | "pine" | "brand";
   className?: string;
   id?: string;
   labelledBy?: string;
@@ -21,8 +21,8 @@ export function Section({
   const tones = {
     paper: "bg-paper",
     mist: "bg-mist",
-    indigo: "bg-indigo-deep text-white",
-    brand: "bg-brand-deep text-white",
+    pine: "bg-brand-deep text-cream",
+    brand: "bg-brand text-cream",
   };
   return (
     <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-16 sm:py-24 ${className}`}>
@@ -31,13 +31,14 @@ export function Section({
   );
 }
 
-type ButtonVariant = "primary" | "secondary" | "light" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "light" | "ghost" | "accent";
 
 const BUTTON: Record<ButtonVariant, string> = {
   primary: "bg-brand text-white hover:bg-brand-deep",
   secondary: "border border-ink/20 bg-paper text-ink hover:border-ink",
-  light: "bg-white text-brand-deep hover:bg-gold-soft",
-  ghost: "border border-white/40 text-white hover:border-white hover:bg-white/10",
+  light: "bg-white text-brand-deep hover:bg-accent-soft",
+  ghost: "border border-cream/40 text-cream hover:border-cream hover:bg-white/10",
+  accent: "bg-accent text-ink hover:bg-accent-light",
 };
 
 export function ButtonLink({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: ButtonVariant; className?: string }) {
@@ -81,31 +82,31 @@ export function PageHeader({ title, intro, children, breadcrumb }: { title: stri
 export function SectionHeading({ id, title, intro, light = false }: { id?: string; title: string; intro?: string; light?: boolean }) {
   return (
     <div className="max-w-2xl">
-      <h2 id={id} className={`text-3xl font-semibold sm:text-4xl ${light ? "text-white" : "text-ink"}`}>
+      <h2 id={id} className={`text-3xl font-semibold sm:text-4xl ${light ? "text-cream" : "text-ink"}`}>
         {title}
       </h2>
-      {intro && <p className={`mt-4 text-lg ${light ? "text-white/80" : "text-muted"}`}>{intro}</p>}
+      {intro && <p className={`mt-4 text-lg ${light ? "text-cream/75" : "text-muted"}`}>{intro}</p>}
     </div>
   );
 }
 
 export function Notice({ children, tone = "info" }: { children: ReactNode; tone?: "info" | "warn" }) {
-  const t = tone === "warn" ? "border-warn/30 bg-warn-soft text-ink" : "border-indigo/20 bg-indigo-soft text-ink";
+  const t = tone === "warn" ? "border-warn/30 bg-warn-soft text-ink" : "border-pine/20 bg-pine-soft text-ink";
   return <div className={`rounded-md border px-4 py-3 text-sm ${t}`}>{children}</div>;
 }
 
 export function ContactBand({ title = "Planning a move into Northern Nigeria?", intro = "Tell us what you’re building and where you want to grow. We’ll come back to you with a view on where to start." }: { title?: string; intro?: string }) {
   return (
-    <section className="bg-brand-deep py-16 text-white sm:py-20" aria-labelledby="contact-band">
+    <section className="bg-brand py-16 text-cream sm:py-20" aria-labelledby="contact-band">
       <Container className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <h2 id="contact-band" className="text-3xl font-semibold sm:text-4xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-white/80">{intro}</p>
+          <p className="mt-4 max-w-xl text-lg text-cream/80">{intro}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
-          <ButtonLink href="/contact" variant="light">
+          <ButtonLink href="/contact" variant="accent">
             Discuss your expansion
           </ButtonLink>
           <ButtonLink href="/market-opportunity-explorer" variant="ghost">

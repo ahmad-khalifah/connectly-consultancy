@@ -69,7 +69,7 @@ export function ChoiceGroup({
           return (
             <label
               key={o.value}
-              className={`flex cursor-pointer items-start gap-3 rounded-md border px-3 py-2.5 text-[0.9375rem] transition-colors ${checked ? "border-indigo bg-indigo-soft" : "border-line hover:border-ink/30"}`}
+              className={`flex cursor-pointer items-start gap-3 rounded-md border px-3 py-2.5 text-[0.9375rem] transition-colors ${checked ? "border-pine bg-pine-soft" : "border-line hover:border-ink/30"}`}
             >
               <input
                 type={multiple ? "checkbox" : "radio"}
@@ -80,7 +80,7 @@ export function ChoiceGroup({
                   if (!multiple) onChange([o.value]);
                   else onChange(e.target.checked ? [...value, o.value] : value.filter((v) => v !== o.value));
                 }}
-                className="mt-1 accent-[var(--color-indigo)]"
+                className="mt-1 accent-[var(--color-pine)]"
               />
               <span>{o.label}</span>
             </label>
