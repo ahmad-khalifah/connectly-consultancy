@@ -1,0 +1,261 @@
+{
+  "generatedOn": "2026-11-29",
+  "input": {
+    "file": "data/raw/geoBoundaries-NGA-ADM1.geojson",
+    "sha256": "64fa218ac3d453cc1e66412ff461c5dfa1a4a1ade0da93b239a9891b587d28f9"
+  },
+  "method": {
+    "areaKm2": "Geodesic area on the WGS84 ellipsoid (pyproj.Geod) of the full-resolution GRID3 state polygon, rounded to the nearest km\u00b2.",
+    "neighbours": "States whose GRID3 polygons share a border longer than about 2 km, allowing about 100 m for digitising gaps. Only northern states and the FCT are compared."
+  },
+  "states": {
+    "kano": {
+      "name": "Kano",
+      "region": "north-west",
+      "iso": "NG-KN",
+      "areaKm2": 20230,
+      "neighbours": [
+        "bauchi",
+        "jigawa",
+        "kaduna",
+        "katsina"
+      ]
+    },
+    "kaduna": {
+      "name": "Kaduna",
+      "region": "north-west",
+      "iso": "NG-KD",
+      "areaKm2": 45061,
+      "neighbours": [
+        "bauchi",
+        "fct",
+        "kano",
+        "katsina",
+        "nasarawa",
+        "niger",
+        "plateau",
+        "zamfara"
+      ]
+    },
+    "katsina": {
+      "name": "Katsina",
+      "region": "north-west",
+      "iso": "NG-KT",
+      "areaKm2": 24235,
+      "neighbours": [
+        "jigawa",
+        "kaduna",
+        "kano",
+        "zamfara"
+      ]
+    },
+    "kebbi": {
+      "name": "Kebbi",
+      "region": "north-west",
+      "iso": "NG-KE",
+      "areaKm2": 37201,
+      "neighbours": [
+        "niger",
+        "sokoto",
+        "zamfara"
+      ]
+    },
+    "jigawa": {
+      "name": "Jigawa",
+      "region": "north-west",
+      "iso": "NG-JI",
+      "areaKm2": 23442,
+      "neighbours": [
+        "bauchi",
+        "kano",
+        "katsina",
+        "yobe"
+      ]
+    },
+    "sokoto": {
+      "name": "Sokoto",
+      "region": "north-west",
+      "iso": "NG-SO",
+      "areaKm2": 31041,
+      "neighbours": [
+        "kebbi",
+        "zamfara"
+      ]
+    },
+    "zamfara": {
+      "name": "Zamfara",
+      "region": "north-west",
+      "iso": "NG-ZA",
+      "areaKm2": 34284,
+      "neighbours": [
+        "kaduna",
+        "katsina",
+        "kebbi",
+        "niger",
+        "sokoto"
+      ]
+    },
+    "adamawa": {
+      "name": "Adamawa",
+      "region": "north-east",
+      "iso": "NG-AD",
+      "areaKm2": 39940,
+      "neighbours": [
+        "borno",
+        "gombe",
+        "taraba"
+      ]
+    },
+    "bauchi": {
+      "name": "Bauchi",
+      "region": "north-east",
+      "iso": "NG-BA",
+      "areaKm2": 49596,
+      "neighbours": [
+        "gombe",
+        "jigawa",
+        "kaduna",
+        "kano",
+        "plateau",
+        "taraba",
+        "yobe"
+      ]
+    },
+    "borno": {
+      "name": "Borno",
+      "region": "north-east",
+      "iso": "NG-BO",
+      "areaKm2": 72152,
+      "neighbours": [
+        "adamawa",
+        "gombe",
+        "yobe"
+      ]
+    },
+    "gombe": {
+      "name": "Gombe",
+      "region": "north-east",
+      "iso": "NG-GO",
+      "areaKm2": 16639,
+      "neighbours": [
+        "adamawa",
+        "bauchi",
+        "borno",
+        "taraba",
+        "yobe"
+      ]
+    },
+    "taraba": {
+      "name": "Taraba",
+      "region": "north-east",
+      "iso": "NG-TA",
+      "areaKm2": 58795,
+      "neighbours": [
+        "adamawa",
+        "bauchi",
+        "benue",
+        "gombe",
+        "nasarawa",
+        "plateau"
+      ]
+    },
+    "yobe": {
+      "name": "Yobe",
+      "region": "north-east",
+      "iso": "NG-YO",
+      "areaKm2": 45750,
+      "neighbours": [
+        "bauchi",
+        "borno",
+        "gombe",
+        "jigawa"
+      ]
+    },
+    "benue": {
+      "name": "Benue",
+      "region": "north-central",
+      "iso": "NG-BE",
+      "areaKm2": 30881,
+      "neighbours": [
+        "kogi",
+        "nasarawa",
+        "taraba"
+      ]
+    },
+    "kogi": {
+      "name": "Kogi",
+      "region": "north-central",
+      "iso": "NG-KO",
+      "areaKm2": 28870,
+      "neighbours": [
+        "benue",
+        "fct",
+        "kwara",
+        "nasarawa",
+        "niger"
+      ]
+    },
+    "kwara": {
+      "name": "Kwara",
+      "region": "north-central",
+      "iso": "NG-KW",
+      "areaKm2": 33404,
+      "neighbours": [
+        "kogi",
+        "niger"
+      ]
+    },
+    "nasarawa": {
+      "name": "Nasarawa",
+      "region": "north-central",
+      "iso": "NG-NA",
+      "areaKm2": 26255,
+      "neighbours": [
+        "benue",
+        "fct",
+        "kaduna",
+        "kogi",
+        "plateau",
+        "taraba"
+      ]
+    },
+    "niger": {
+      "name": "Niger",
+      "region": "north-central",
+      "iso": "NG-NI",
+      "areaKm2": 70955,
+      "neighbours": [
+        "fct",
+        "kaduna",
+        "kebbi",
+        "kogi",
+        "kwara",
+        "zamfara"
+      ]
+    },
+    "plateau": {
+      "name": "Plateau",
+      "region": "north-central",
+      "iso": "NG-PL",
+      "areaKm2": 26026,
+      "neighbours": [
+        "bauchi",
+        "kaduna",
+        "nasarawa",
+        "taraba"
+      ]
+    },
+    "fct": {
+      "name": "Federal Capital Territory",
+      "region": "north-central",
+      "iso": "NG-FC",
+      "areaKm2": 7620,
+      "neighbours": [
+        "kaduna",
+        "kogi",
+        "nasarawa",
+        "niger"
+      ]
+    }
+  }
+}
