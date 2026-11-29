@@ -100,6 +100,7 @@ def main() -> None:
             "iso": feats[src_name]["properties"].get("shapeISO"),
             "areaKm2": round(abs(area_m2) / 1e6),
             "neighbours": sorted(neighbours),
+            "bbox": [round(v, 3) for v in g.bounds],
         }
 
     # --- web polygons ----------------------------------------------------------------
