@@ -50,7 +50,7 @@ export function Provenance({ f, summary = "Source and definition" }: { f: Figure
   );
 }
 
-function populationPhrase(f: Figure) {
+export function populationPhrase(f: Figure) {
   const d = f.indicator.denominator;
   if (f.indicator.unit !== "percent") return f.indicator.caution ?? d;
   return `of ${d.replace(/\.$/, "").replace(/^Total population$/i, "the total population").replace(/^([A-Z])/, (m) => m.toLowerCase())}`;

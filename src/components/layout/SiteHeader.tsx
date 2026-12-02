@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/ui/Logo";
-import { ASSESSMENT_PATH, NAV } from "@/lib/site";
+import { EARLY_ACCESS_PATH, NAV } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,8 +50,8 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <Link href={ASSESSMENT_PATH} className="hidden rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-deep sm:inline-block">
-            Get an assessment
+          <Link href={EARLY_ACCESS_PATH} className="hidden rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-deep sm:inline-block">
+            Request early access
           </Link>
           <button type="button" className="rounded-md p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -71,8 +71,8 @@ export function SiteHeader() {
             </li>
           ))}
           <li className="pt-4 pb-2">
-            <Link href={ASSESSMENT_PATH} className="block rounded-md bg-brand px-4 py-3 text-center font-semibold text-white">
-              Get an assessment
+            <Link href={EARLY_ACCESS_PATH} className="block rounded-md bg-brand px-4 py-3 text-center font-semibold text-white">
+              Request early access
             </Link>
           </li>
         </ul>

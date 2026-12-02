@@ -75,6 +75,7 @@ export const SEGMENTS = [
 ];
 
 export const ENQUIRY_TYPES = [
+  { value: "early-access", label: "Request early access to Connectly Intelligence" },
   { value: "market-assessment", label: "Request a market assessment" },
   { value: "expansion", label: "Discuss an expansion opportunity" },
   { value: "customer-acquisition", label: "Request customer acquisition support" },

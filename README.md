@@ -6,7 +6,7 @@ Connectly Intelligence; it shares no code or data with either.
 
 | | |
 | --- | --- |
-| Pages | Home, Solutions, Industries (9 sector pages with sector data), Market Opportunities (regional comparison by sector), Market Opportunity Assessment, About Us (experience and team), Contact, Privacy |
+| Pages | Home, Platform (Connectly Intelligence, with early access sign-up), Solutions, Industries (9 sector pages with sector data), Market Opportunities (regional comparison by sector), Market Opportunity Assessment, About Us (experience and team), Contact, Privacy |
 | Tools | Market Opportunity Assessment (eleven report sections), regional comparison by sector and region |
 | Backend | Assessment API; enquiry API with validation, spam protection and rate limiting; Postgres storage; Resend notification and confirmation emails; admin dashboard |
 | Stack | Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, PostgreSQL (PostGIS optional), Resend, Zod, Vitest |
