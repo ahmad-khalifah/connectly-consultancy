@@ -51,15 +51,15 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     slug: "acquisition",
-    name: "Customer acquisition",
-    oneLine: "Turn the plan into customers, operators and revenue.",
+    name: "Customer adoption",
+    oneLine: "Win customers who keep using your product, not sign-ups who leave.",
     description:
-      "Field and community-led acquisition, onboarding and day-to-day operations, run with you until your own regional team is ready.",
+      "Field and community-led acquisition, onboarding and follow-up, measured by how many people keep using your product, run with you until your own regional team is ready.",
     services: [
-      { name: "Customer acquisition campaigns", detail: "In-market campaigns to sign up and activate your first customers." },
-      { name: "Agent and operator recruitment", detail: "Recruiting and onboarding agents, merchants, drivers or field staff." },
-      { name: "Localisation", detail: "Messaging, onboarding and support in Hausa and other local languages." },
-      { name: "Launch operations", detail: "Running the launch on the ground and reporting what works." },
+      { name: "Campaigns measured by active use", detail: "We report on customers who use your product again, not on how many signed up." },
+      { name: "Onboarding to first real use", detail: "Helping each new customer or agent complete a first real payment, order, lesson or trip." },
+      { name: "Follow-up and re-engagement", detail: "Checking in, in Hausa and English, with people who stop using the product, and finding out why." },
+      { name: "Agent and operator recruitment", detail: "Recruiting, onboarding and supporting agents, merchants, drivers or field staff who stay active." },
     ],
   },
 ];
@@ -152,6 +152,6 @@ export const HOW_IT_WORKS = [
   { title: "Assess the opportunity", detail: "Start with the Market Opportunity Assessment, then a deeper review of your customers, sector and target states." },
   { title: "Choose where to start", detail: "Agree the first state or city, the first customers and the measures that will tell you the pilot worked." },
   { title: "Build local relationships", detail: "Partners, associations and distribution channels that already reach your customers." },
-  { title: "Launch and acquire customers", detail: "Field acquisition, onboarding and operations, run with you on the ground." },
-  { title: "Learn, then expand", detail: "Review the pilot’s results and take the next state with evidence of your own." },
+  { title: "Launch and onboard", detail: "Field acquisition and onboarding until customers are using your product, not just signed up." },
+  { title: "Measure use, then expand", detail: "See who is still using the product weeks later, fix what makes people stop, then take the next state." },
 ];

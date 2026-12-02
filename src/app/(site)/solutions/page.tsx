@@ -6,7 +6,7 @@ import { CAPABILITIES } from "@/content/company";
 
 export const metadata: Metadata = {
   title: "Solutions",
-  description: "Market intelligence, market entry and customer acquisition for companies expanding into Northern Nigeria.",
+  description: "Market intelligence, market entry and customer adoption for companies expanding into Northern Nigeria: customers who keep using your product, not just sign-ups.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -15,7 +15,7 @@ const TONES = ["paper", "mist", "paper"] as const;
 export default function SolutionsPage() {
   return (
     <>
-      <PageHeader title="Solutions" intro="Market intelligence to find your customers, market entry to reach them through the right partners, and customer acquisition to sign them up. Use one or all three.">
+      <PageHeader title="Solutions" intro="Market intelligence to find your customers, market entry to reach them through the right partners, and customer adoption to win customers who keep using your product. Use one or all three.">
         <nav aria-label="Capabilities" className="mt-8 flex flex-wrap gap-3">
           {CAPABILITIES.map((c) => (
             <Link key={c.slug} href={`#${c.slug}`} className="rounded-md border border-line px-4 py-2 text-sm font-medium hover:border-brand hover:text-brand">

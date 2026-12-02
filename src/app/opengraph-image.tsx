@@ -20,7 +20,7 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 76, lineHeight: 1.02, color: "#f5efe4", letterSpacing: -2, maxWidth: 900 }}>Expand your business into Northern Nigeria.</div>
           <div style={{ marginTop: 28, width: 120, height: 8, background: "#e8742c" }} />
         </div>
-        <div style={{ fontSize: 26, color: "#f5efe4", opacity: 0.8 }}>Market intelligence, market entry and customer acquisition</div>
+        <div style={{ fontSize: 26, color: "#f5efe4", opacity: 0.8 }}>Market intelligence, market entry and active customers</div>
       </div>
     ),
     { ...size, fonts: [{ name: "Figtree", data: font, style: "normal", weight: 700 }] },

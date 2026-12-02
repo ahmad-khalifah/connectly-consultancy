@@ -8,7 +8,7 @@ import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/
 import { CASE_STUDIES } from "@/content/case-studies";
 import { CAPABILITIES, TEAM } from "@/content/company";
 import { INDUSTRIES } from "@/content/industries";
-import { AVAILABLE_NOW, PLATFORM, PROBLEMS } from "@/content/platform";
+import { ADOPTION_STAGES, AVAILABLE_NOW, PLATFORM, PROBLEMS } from "@/content/platform";
 import { figure, national, type Figure } from "@/lib/evidence";
 import { previewLayers } from "@/lib/platform-preview";
 import { ASSESSMENT_PATH, EARLY_ACCESS_PATH } from "@/lib/site";
@@ -100,7 +100,7 @@ export default function Home() {
 
       {/* Services that act on the intelligence */}
       <Section tone="pine" labelledBy="services">
-        <SectionHeading id="services" light title="Then we help you act on it" intro="Data tells you where to go. Our teams on the ground help you get there and win customers." />
+        <SectionHeading id="services" light title="Then we help you act on it" intro="Data tells you where to go. Our teams on the ground help you get there and win customers who keep using your product." />
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl bg-cream/15 md:grid-cols-2">
           {services.map((c) => (
             <article key={c.slug} className="flex flex-col bg-brand-deep p-7 sm:p-9">
@@ -116,6 +116,19 @@ export default function Home() {
               </Link>
             </article>
           ))}
+        </div>
+        <div className="mt-14">
+          <h3 className="text-2xl font-semibold text-cream">Sign-ups aren’t the goal. Users are.</h3>
+          <p className="mt-2 max-w-2xl text-cream/75">A campaign that signs up thousands of people who never come back has failed. We measure every campaign by the last stage.</p>
+          <ol className="mt-8 grid gap-3 md:grid-cols-3">
+            {ADOPTION_STAGES.map((s, i) => (
+              <li key={s.title} className={`rounded-xl p-6 ${i === ADOPTION_STAGES.length - 1 ? "bg-accent text-ink" : "bg-cream/10 text-cream"}`}>
+                <span className="font-display text-sm font-semibold tabular opacity-80">Stage {i + 1}</span>
+                <p className="mt-2 text-xl font-semibold">{s.title}</p>
+                <p className={`mt-1 text-sm ${i === ADOPTION_STAGES.length - 1 ? "text-ink/85" : "text-cream/75"}`}>{s.detail}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 

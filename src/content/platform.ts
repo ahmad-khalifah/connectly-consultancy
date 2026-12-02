@@ -7,9 +7,9 @@ import { ASSESSMENT_PATH } from "@/lib/site";
  */
 export const PLATFORM = {
   name: "Connectly Intelligence",
-  headline: "Find your customers in Northern Nigeria. Then reach them.",
+  headline: "Find your customers in Northern Nigeria. Then keep them.",
   intro:
-    "Connectly Intelligence combines published data with data our field teams collect, so you can see where demand is across the North West, North East and North Central. Our teams then help you reach those customers.",
+    "Connectly Intelligence combines published data with data our field teams collect, so you can see where demand is across the North West, North East and North Central. Our teams then help you win customers who keep using your product, not sign-ups who leave.",
   status: "Connectly Intelligence is in development. The market assessment and regional data are available now.",
   aiRule:
     "AI helps us collect, translate and organise information. The data itself comes from published sources and from real people, and a person checks it before it counts. AI never produces our statistics.",
@@ -27,9 +27,9 @@ export const PROBLEMS = [
     answer: "Our team works on the ground in the North, recruiting and onboarding the people a business depends on.",
   },
   {
-    title: "Results are hard to verify",
-    detail: "Field campaigns are easy to inflate with duplicate or fake sign-ups, and hard to check from a head office.",
-    answer: "We are building location, photo and phone checks into every sign-up we deliver.",
+    title: "Sign-ups don’t become users",
+    detail: "Campaigns are easy to inflate with sign-ups that never use the product again, or are fake. From a head office it’s hard to tell.",
+    answer: "We count people who actually use your product, follow up with those who stop, and are building checks into every sign-up.",
   },
 ] as const;
 
@@ -71,12 +71,19 @@ export const AVAILABLE_NOW = [
 export const IN_DEVELOPMENT = [
   { title: "Field data collection", detail: "Offline forms for our field teams, with location, photo and consent built in." },
   { title: "Surveys in Hausa and English", detail: "Short surveys people answer over WhatsApp. Replies are translated and organised, then checked by a person." },
-  { title: "Client dashboard", detail: "Verified sign-ups, activations and cost per customer by state and town, while a campaign runs." },
+  { title: "Client dashboard", detail: "Active users, repeat use and cost per active customer by state and town, not just sign-ups, while a campaign runs." },
 ] as const;
 
 export const EARLY_ACCESS_INTERESTS = [
   { value: "market-data", label: "Market data for my sector" },
   { value: "field-data", label: "Field data collection" },
-  { value: "acquisition", label: "Verified customer or agent acquisition" },
+  { value: "acquisition", label: "Customers or agents who stay active" },
   { value: "dashboard", label: "A dashboard for my campaigns" },
+] as const;
+
+/** What a campaign is measured by. Sign-ups are the start; continued use is the result. */
+export const ADOPTION_STAGES = [
+  { title: "Signed up", detail: "The start, not the result. Easy to inflate, so we check each one." },
+  { title: "First real use", detail: "A first payment, order, lesson, ride or visit, completed by the customer." },
+  { title: "Still using it", detail: "Using the product again weeks later. This is the number we report to you." },
 ] as const;
