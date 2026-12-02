@@ -123,7 +123,7 @@ export default function Home() {
           <ol className="mt-8 grid gap-3 md:grid-cols-3">
             {ADOPTION_STAGES.map((s, i) => (
               <li key={s.title} className={`rounded-xl p-6 ${i === ADOPTION_STAGES.length - 1 ? "bg-accent text-ink" : "bg-cream/10 text-cream"}`}>
-                <span className="font-display text-sm font-semibold tabular opacity-80">Stage {i + 1}</span>
+                <span className="font-display text-sm font-semibold tabular">Stage {i + 1}</span>
                 <p className="mt-2 text-xl font-semibold">{s.title}</p>
                 <p className={`mt-1 text-sm ${i === ADOPTION_STAGES.length - 1 ? "text-ink/85" : "text-cream/75"}`}>{s.detail}</p>
               </li>
