@@ -38,7 +38,7 @@ const BUTTON: Record<ButtonVariant, string> = {
   secondary: "border border-ink/20 bg-paper text-ink hover:border-ink",
   light: "bg-white text-brand-deep hover:bg-accent-soft",
   ghost: "border border-cream/40 text-cream hover:border-cream hover:bg-white/10",
-  accent: "bg-accent text-ink hover:bg-accent-light",
+  accent: "bg-accent text-brand-deep hover:bg-accent-light",
 };
 
 export function ButtonLink({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: ButtonVariant; className?: string }) {

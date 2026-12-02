@@ -25,3 +25,25 @@ describe("platform copy", () => {
     expect(ENQUIRY_TYPES.some((t) => t.value === "early-access")).toBe(true);
   });
 });
+
+import MAP from "@/data/generated/north-map.json";
+import { intelligencePlaces, mapLayer } from "@/lib/home-data";
+
+describe("homepage map and intelligence card", () => {
+  it("draws all 20 northern places and the six cities", () => {
+    expect(Object.keys(MAP.states)).toHaveLength(20);
+    expect(Object.keys(MAP.cities).sort()).toEqual(["abuja", "jos", "kaduna", "kano", "maiduguri", "sokoto"]);
+  });
+  it("colours the map only from a comparable published series", () => {
+    const { values, meta } = mapLayer();
+    if (meta) expect(Object.keys(values)).toHaveLength(20);
+    else expect(values).toEqual({});
+  });
+  it("shows gaps instead of estimates for smartphones, internet and addressable users", () => {
+    for (const p of intelligencePlaces()) {
+      const gaps = p.rows.filter((r) => r.tone === "gap");
+      expect(gaps.map((g) => g.label)).toEqual(["Smartphone ownership", "Internet use", "Addressable users"]);
+      for (const g of gaps) expect(g.value).toBeNull();
+    }
+  });
+});
