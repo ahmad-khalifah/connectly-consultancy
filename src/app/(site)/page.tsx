@@ -125,7 +125,7 @@ export default function Home() {
               <li key={s.title} className={`rounded-xl p-6 ${i === ADOPTION_STAGES.length - 1 ? "bg-accent text-ink" : "bg-cream/10 text-cream"}`}>
                 <span className="font-display text-sm font-semibold tabular">Stage {i + 1}</span>
                 <p className="mt-2 text-xl font-semibold">{s.title}</p>
-                <p className={`mt-1 text-sm ${i === ADOPTION_STAGES.length - 1 ? "text-ink/85" : "text-cream/75"}`}>{s.detail}</p>
+                <p className={`mt-1 text-sm ${i === ADOPTION_STAGES.length - 1 ? "text-ink" : "text-cream/75"}`}>{s.detail}</p>
               </li>
             ))}
           </ol>
