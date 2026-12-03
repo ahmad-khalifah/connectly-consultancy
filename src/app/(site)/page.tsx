@@ -4,6 +4,7 @@ import { Flywheel, IntelligenceCard, RequestForm, RetentionIllustration } from "
 import { NorthMap } from "@/components/home/NorthMap";
 import { Container } from "@/components/ui/primitives";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { QUALITY_PRINCIPLE } from "@/content/company";
 import { intelligencePlaces, mapLayer } from "@/lib/home-data";
 import { ASSESSMENT_PATH } from "@/lib/site";
 
@@ -173,13 +174,25 @@ export default function Home() {
 
       {/* Pillar 03: Customer adoption */}
       <section aria-labelledby="p3" className="bg-paper py-16 sm:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <Container>
+          <SectionLabel n="03" />
+          <h2 id="p3" className="mt-3 text-3xl sm:text-[2.6rem]">
+            Customer adoption
+          </h2>
+          <figure className="mt-10 border-y border-line py-10 sm:py-14">
+            <blockquote>
+              <p className="max-w-4xl font-display text-[2rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[3.25rem]">{QUALITY_PRINCIPLE.title}</p>
+              <p className="mt-5 max-w-3xl text-xl leading-snug text-muted sm:text-2xl">
+                <span className="font-semibold text-ink tabular">200</span> engaged paying customers is a stronger signal than <span className="tabular">2,000</span> sign-ups who never
+                return
+              </p>
+            </blockquote>
+            <figcaption className="mt-5 text-sm font-semibold text-accent-ink">Our key principle</figcaption>
+          </figure>
+        </Container>
+        <Container className="mt-12 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <SectionLabel n="03" />
-            <h2 id="p3" className="mt-3 text-3xl sm:text-[2.6rem]">
-              Customer adoption
-            </h2>
-            <p className="mt-4 text-lg text-muted">Sign-ups are easy to buy and easy to fake. We measure success by people who keep using your product, and follow up with those who stop.</p>
+            <p className="text-lg text-muted">Sign-ups are easy to buy and easy to fake. We measure success by people who keep using your product, and follow up with those who stop.</p>
             <ol className="mt-7 space-y-3">
               {ADOPTION.map(([t, d], i) => (
                 <li key={t} className={`rounded-lg border p-4 ${i === 2 ? "border-brand bg-brand text-cream" : "border-line"}`}>

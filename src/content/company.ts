@@ -155,3 +155,9 @@ export const HOW_IT_WORKS = [
   { title: "Launch and onboard", detail: "Field acquisition and onboarding until customers are using your product, not just signed up." },
   { title: "Measure use, then expand", detail: "See who is still using the product weeks later, fix what makes people stop, then take the next state." },
 ];
+
+/** Connectly's key principle on customer adoption, in the founders' words. */
+export const QUALITY_PRINCIPLE = {
+  title: "Quality matters more than volume",
+  detail: "200 engaged paying customers is a stronger signal than 2,000 sign-ups who never return.",
+};

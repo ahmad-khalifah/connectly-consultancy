@@ -15,7 +15,7 @@ const PRINCIPLES = [
   { title: "Commercial first", detail: "We start from your product and your customers, not from maps or administrative data. Everything we research has to answer a business question." },
   { title: "Evidence you can check", detail: "Every figure we show names its source, its year and who it describes. If reliable data does not exist, we say so and plan the research to fill the gap." },
   { title: "Local by default", detail: "Markets are made by people: traders, associations, community leaders and institutions. Our work starts with them." },
-  { title: "With you to first customers", detail: "We stay from the first assessment to the first customers in a new state, not just until the report is delivered." },
+  { title: "Quality matters more than volume", detail: "200 engaged paying customers is a stronger signal than 2,000 sign-ups who never return. We stay with you until customers are using your product, not just until the report is delivered." },
 ];
 
 function initials(name: string) {
