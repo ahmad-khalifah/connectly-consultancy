@@ -104,7 +104,7 @@ export function NorthMap({ values, meta }: { values: Record<string, MapStateValu
               className={`group absolute flex ${above ? "-translate-x-[calc(100%-7px)] -translate-y-[calc(100%-7px)] flex-col-reverse items-end gap-1" : "-translate-x-[7px] -translate-y-1/2 items-center gap-1.5"}`}
             >
               <span className={`block h-3.5 w-3.5 shrink-0 rounded-full border-2 ${sel ? "border-cream bg-accent-light" : ground ? "border-accent-light bg-brand-deep" : "border-cream/80 bg-cream/90"}`} />
-              <span className={`mono whitespace-nowrap rounded px-1 py-0.5 text-[0.6rem] sm:text-[0.68rem] ${sel ? "bg-cream text-brand-deep" : "bg-brand-deep/80 text-cream"}`}>
+              <span className={`mono whitespace-nowrap rounded px-1 py-0.5 text-[0.6875rem] sm:text-xs ${sel ? "bg-cream text-brand-deep" : "bg-brand-deep/80 text-cream"}`}>
                 {m.name}
                 {!ground && v !== undefined && <span className="hidden sm:inline"> {v}%</span>}
               </span>
@@ -112,7 +112,7 @@ export function NorthMap({ values, meta }: { values: Record<string, MapStateValu
           );
         })}
         {ground && (
-          <p className="mono absolute inset-x-0 bottom-1 mx-auto w-fit max-w-[92%] rounded bg-brand-deep/90 px-2 py-1 text-center text-[0.6rem] text-accent-light sm:text-[0.68rem]">
+          <p className="mono absolute inset-x-0 bottom-1 mx-auto w-fit max-w-[92%] rounded bg-brand-deep/90 px-2 py-1 text-center text-[0.6875rem] text-accent-light sm:text-xs">
             In development · no field data published yet
           </p>
         )}
@@ -121,7 +121,7 @@ export function NorthMap({ values, meta }: { values: Record<string, MapStateValu
       <div className="mt-3 rounded-lg bg-brand-deep p-4" aria-live="polite">
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-display text-lg font-bold text-cream">{c.name}</p>
-          <p className="mono text-[0.68rem] text-cream/75">{st ? `${st.name} · ${st.region}` : ""}</p>
+          <p className="mono text-xs text-cream/75">{st ? `${st.name} · ${st.region}` : ""}</p>
         </div>
         {!ground && meta && st && (
           <p className="mt-2 text-sm text-cream/85">
@@ -136,13 +136,13 @@ export function NorthMap({ values, meta }: { values: Record<string, MapStateValu
             ["90-day retention", ground ? "Reported per campaign" : "Not measured yet"],
           ].map(([k, v]) => (
             <div key={k} className="bg-brand-deep px-3 py-2">
-              <dt className="mono text-[0.62rem] text-cream/75">{k}</dt>
+              <dt className="mono text-[0.6875rem] text-cream/75">{k}</dt>
               <dd className="mt-0.5 text-[0.8rem] font-medium text-cream">{v}</dd>
             </div>
           ))}
         </dl>
         {!ground && meta && (
-          <p className="mt-3 text-[0.7rem] text-cream/75">
+          <p className="mt-3 text-xs text-cream/75">
             {meta.source}, {meta.period}. Boundaries: GRID3 (CC BY 4.0).
           </p>
         )}

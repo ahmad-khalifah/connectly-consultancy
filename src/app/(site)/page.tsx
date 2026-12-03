@@ -38,10 +38,10 @@ const ADOPTION = [
   ["Still using it", "Using it again weeks later. This is what we report."],
 ];
 
-function SectionLabel({ n, children, light = false }: { n?: string; children: React.ReactNode; light?: boolean }) {
+function SectionLabel({ n, children, light = false }: { n?: string; children?: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`mono text-xs ${light ? "text-accent-light" : "text-accent-ink"}`}>
-      {n && <span className="mr-2">{n}</span>}
+    <p className={`text-sm font-semibold ${light ? "text-accent-light" : "text-accent-ink"}`}>
+      {n && <span className="mono mr-3 text-xs">{n}</span>}
       {children}
     </p>
   );
@@ -58,9 +58,8 @@ export default function Home() {
       <section className="overflow-hidden bg-brand-deep text-cream">
         <Container className="grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:pb-20 lg:pt-20">
           <div>
-            <SectionLabel light>North West · North East · North Central</SectionLabel>
-            <h1 className="mt-5 text-[2.5rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.9rem]">
-              Most tech stops at Lagos. Your next active users are in the North.
+            <h1 className="text-[2.5rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.9rem]">
+              Most tech stops at Lagos. Your next active users are in the North
             </h1>
             <p className="mt-6 max-w-xl text-lg text-cream/75">{ONE_LINER}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -71,18 +70,6 @@ export default function Home() {
                 Join dashboard early access
               </a>
             </div>
-            <ul className="mt-8 space-y-3 text-sm">
-              <li className="flex flex-wrap items-center gap-x-2">
-                <span aria-hidden className="h-2 w-2 rounded-full bg-accent-light" />
-                <span className="mono text-[0.68rem] text-cream">Live:</span>
-                <span className="basis-full pl-4 text-cream/75 sm:basis-auto sm:pl-0">Regional data and Market Opportunity Assessment</span>
-              </li>
-              <li className="flex flex-wrap items-center gap-x-2">
-                <span aria-hidden className="h-2 w-2 rounded-full border border-cream/70" />
-                <span className="mono text-[0.68rem] text-cream">Early access:</span>
-                <span className="basis-full pl-4 text-cream/75 sm:basis-auto sm:pl-0">Field data tools and client dashboard</span>
-              </li>
-            </ul>
           </div>
           <NorthMap values={values} meta={meta} />
         </Container>
@@ -93,22 +80,22 @@ export default function Home() {
         <Container>
           <SectionLabel>Why Southern tech stalls in the North</SectionLabel>
           <h2 id="standard" className="mt-3 max-w-3xl text-3xl sm:text-[2.6rem]">
-            Three reasons expansion fails, and the standard we hold instead.
+            Three reasons expansion fails, and the standard we hold instead
           </h2>
           <div className="mt-12 border-t border-ink/20">
             <div className="hidden grid-cols-2 gap-10 py-3 md:grid">
-              <p className="mono text-xs text-muted">The problem</p>
-              <p className="mono text-xs text-accent-ink">The Connectly standard</p>
+              <p className="text-sm font-semibold text-muted">The problem</p>
+              <p className="text-sm font-semibold text-accent-ink">The Connectly standard</p>
             </div>
             {CONTRAST.map((c) => (
               <div key={c.problem[0]} className="grid gap-4 border-b border-ink/20 py-7 md:grid-cols-2 md:gap-10">
                 <div>
-                  <p className="mono text-[0.62rem] text-muted md:hidden">The problem</p>
+                  <p className="text-xs font-semibold text-muted md:hidden">The problem</p>
                   <h3 className="mt-1 text-xl text-ink/70 md:mt-0">{c.problem[0]}</h3>
                   <p className="mt-1.5 text-muted">{c.problem[1]}</p>
                 </div>
-                <div className="border-l-2 border-accent pl-4 md:pl-6">
-                  <p className="mono text-[0.62rem] text-accent-ink md:hidden">The Connectly standard</p>
+                <div className="border-l-2 border-ink/40 pl-4 md:pl-6">
+                  <p className="text-xs font-semibold text-accent-ink md:hidden">The Connectly standard</p>
                   <h3 className="mt-1 text-xl md:mt-0">{c.standard[0]}</h3>
                   <p className="mt-1.5 text-ink/85">{c.standard[1]}</p>
                 </div>
@@ -146,7 +133,7 @@ export default function Home() {
       <section aria-labelledby="p2" className="bg-mist py-16 sm:py-24">
         <Container className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <SectionLabel n="02">How Connectly works</SectionLabel>
+            <SectionLabel n="02" />
             <h2 id="p2" className="mt-3 text-3xl sm:text-[2.6rem]">
               Market entry
             </h2>
@@ -156,13 +143,13 @@ export default function Home() {
           </div>
           <div className="grid gap-4">
             <div className="rounded-xl border border-line bg-paper p-5 sm:p-6">
-              <p className="mono text-[0.62rem] text-accent-ink">Launch sequence · example</p>
+              <p className="text-sm font-semibold">Launch sequence, an example</p>
               <ol className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-3">
                 {ENTRY_STEPS.map((s, i) => (
                   <li key={s.city} className="relative sm:pt-7">
                     <span aria-hidden className="absolute left-0 right-0 top-2 hidden h-px bg-ink/20 sm:block" />
-                    <span aria-hidden className={`absolute left-0 top-0 hidden h-4 w-4 rounded-full border-2 sm:block ${i === 0 ? "border-accent bg-accent" : "border-ink bg-paper"}`} />
-                    <p className="mono text-[0.62rem] text-muted">Stage {i + 1}</p>
+                    <span aria-hidden className={`absolute left-0 top-0 hidden h-4 w-4 rounded-full border-2 sm:block ${i === 0 ? "border-ink bg-ink" : "border-ink bg-paper"}`} />
+                    <p className="text-xs text-muted">Stage {i + 1}</p>
                     <p className="mt-1 font-display text-lg font-bold">{s.city}</p>
                     <p className="mt-1 text-sm text-muted">{s.detail}</p>
                   </li>
@@ -170,7 +157,7 @@ export default function Home() {
               </ol>
             </div>
             <div className="rounded-xl border border-line bg-paper p-5 sm:p-6">
-              <p className="mono text-[0.62rem] text-accent-ink">Partner vetting</p>
+              <p className="text-sm font-semibold">Partner vetting</p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {VETTING.map((v) => (
                   <li key={v} className="flex gap-2.5 text-sm">
@@ -188,17 +175,17 @@ export default function Home() {
       <section aria-labelledby="p3" className="bg-paper py-16 sm:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <SectionLabel n="03">How Connectly works</SectionLabel>
+            <SectionLabel n="03" />
             <h2 id="p3" className="mt-3 text-3xl sm:text-[2.6rem]">
               Customer adoption
             </h2>
             <p className="mt-4 text-lg text-muted">Sign-ups are easy to buy and easy to fake. We measure success by people who keep using your product, and follow up with those who stop.</p>
             <ol className="mt-7 space-y-3">
               {ADOPTION.map(([t, d], i) => (
-                <li key={t} className={`rounded-lg border p-4 ${i === 2 ? "border-accent bg-accent-soft" : "border-line"}`}>
-                  <p className="mono text-[0.62rem] text-accent-ink">Stage {i + 1}</p>
+                <li key={t} className={`rounded-lg border p-4 ${i === 2 ? "border-brand bg-brand text-cream" : "border-line"}`}>
+                  <p className={`text-xs ${i === 2 ? "text-cream/75" : "text-muted"}`}>Stage {i + 1}</p>
                   <p className="font-display text-lg font-bold">{t}</p>
-                  <p className="text-sm text-muted">{d}</p>
+                  <p className={`text-sm ${i === 2 ? "text-cream/80" : "text-muted"}`}>{d}</p>
                 </li>
               ))}
             </ol>
@@ -213,18 +200,18 @@ export default function Home() {
           <Container>
             <SectionLabel light>Field proof</SectionLabel>
             <h2 id="field" className="mt-3 max-w-3xl text-3xl sm:text-[2.6rem]">
-              Keke driver recruitment, on the ground.
+              Keke driver recruitment, on the ground
             </h2>
             <article className="mt-10 grid gap-8 rounded-xl bg-brand-deep p-6 sm:p-9 lg:grid-cols-2 lg:gap-12">
               <div>
-                <p className="mono text-[0.62rem] text-accent-light">Mobility · {caseStudy.client}</p>
+                <p className="text-sm text-accent-light">Mobility, {caseStudy.client.charAt(0).toLowerCase() + caseStudy.client.slice(1)}</p>
                 <h3 className="mt-2 text-2xl">{caseStudy.title}</h3>
                 <p className="mt-4 text-cream/75">{caseStudy.challenge}</p>
-                <p className="mono mt-6 text-[0.62rem] text-cream/75">Results</p>
+                <p className="mt-6 text-sm font-semibold text-cream">Results</p>
                 <p className="mt-1 text-sm text-cream/75">Not published yet. We show figures only once the client agrees and we can evidence them.</p>
               </div>
               <div>
-                <p className="mono text-[0.62rem] text-accent-light">What we did</p>
+                <p className="text-sm font-semibold text-cream">What we did</p>
                 <ol className="mt-3 space-y-4">
                   {caseStudy.work.map((w, i) => {
                     const [head, ...rest] = w.split(": ");
@@ -243,7 +230,7 @@ export default function Home() {
                     );
                   })}
                 </ol>
-                <p className="mono mt-7 text-[0.62rem] text-accent-light">Our method from here</p>
+                <p className="mt-7 text-sm font-semibold text-cream">Our method from here</p>
                 <p className="mt-2 text-sm text-cream/80">
                   Recruit, onboard, then follow up until each driver or customer is active. What we learn in the field is recorded with consent and fed into Connectly Intelligence.
                 </p>
@@ -261,7 +248,7 @@ export default function Home() {
         <Container>
           <SectionLabel>Why it matters to investors</SectionLabel>
           <h2 id="flywheel" className="mt-3 max-w-3xl text-3xl sm:text-[2.6rem]">
-            Every campaign makes the next one better aimed.
+            Every campaign makes the next one better aimed
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
             A consultancy starts from zero with each client. Connectly keeps the verified ground data from every campaign, so the platform and the field network become more valuable over time.
@@ -279,12 +266,12 @@ export default function Home() {
           <div>
             <SectionLabel light>Start here</SectionLabel>
             <h2 id="request-title" className="mt-3 text-3xl sm:text-[2.6rem]">
-              Find out where your users are.
+              Find out where your users are
             </h2>
             <p className="mt-4 text-lg text-cream/75">Request a market assessment, or join early access to the field data tools and client dashboard.</p>
             <ul className="mt-8 space-y-3">
               <li className="rounded-lg border border-accent-light/50 p-4">
-                <p className="mono flex items-center gap-2 text-[0.68rem] text-accent-light">
+                <p className="mono flex items-center gap-2 text-xs text-accent-light">
                   <span aria-hidden className="h-2 w-2 rounded-full bg-accent-light" /> Live
                 </p>
                 <p className="mt-1 font-semibold">Regional data and Market Opportunity Assessment</p>
@@ -293,7 +280,7 @@ export default function Home() {
                 </Link>
               </li>
               <li className="rounded-lg border border-cream/20 p-4">
-                <p className="mono flex items-center gap-2 text-[0.68rem] text-cream/80">
+                <p className="mono flex items-center gap-2 text-xs text-cream/80">
                   <span aria-hidden className="h-2 w-2 rounded-full border border-cream/80" /> Early access
                 </p>
                 <p className="mt-1 font-semibold">Field data tools and client dashboard</p>

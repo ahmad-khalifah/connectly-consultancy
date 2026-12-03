@@ -37,7 +37,7 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
     <div className="overflow-hidden rounded-xl border border-line bg-paper">
       <div className="flex items-center justify-between gap-3 bg-brand px-4 py-3 text-cream sm:px-5">
         <p className="font-display font-bold">Connectly Intelligence</p>
-        <p className="mono text-[0.65rem] text-cream/75">State view · preview</p>
+        <p className="mono text-[0.6875rem] text-cream/75">State view · preview</p>
       </div>
       <div role="group" aria-label="Choose a state" className="flex gap-1.5 overflow-x-auto border-b border-line px-4 py-3 sm:px-5">
         {places.map((p) => (
@@ -57,7 +57,7 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
           What Connectly knows about {place.name}, with sources and confidence
         </caption>
         <thead>
-          <tr className="mono text-[0.62rem] text-muted">
+          <tr className="mono text-[0.6875rem] text-muted">
             <th scope="col" className="px-4 py-2 font-medium sm:px-5">
               Indicator
             </th>
@@ -75,11 +75,11 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
               <td className="px-4 py-3 sm:px-5">
                 <span className="block font-medium">{r.label}</span>
                 <span className="block text-xs text-muted">{r.source}</span>
-                <span className={`mono mt-1.5 inline-block rounded px-1.5 py-0.5 text-[0.6rem] sm:hidden ${TONE[r.tone]}`}>{r.status}</span>
+                <span className={`mono mt-1.5 inline-block rounded px-1.5 py-0.5 text-[0.6875rem] sm:hidden ${TONE[r.tone]}`}>{r.status}</span>
               </td>
               <td className="px-2 py-3 text-right font-display text-lg font-bold tabular">{r.value ?? <span className="text-sm font-medium text-muted">Not shown</span>}</td>
               <td className="hidden px-4 py-3 sm:table-cell sm:px-5">
-                <span className={`mono inline-block rounded px-1.5 py-0.5 text-[0.62rem] ${TONE[r.tone]}`}>{r.status}</span>
+                <span className={`mono inline-block rounded px-1.5 py-0.5 text-[0.6875rem] ${TONE[r.tone]}`}>{r.status}</span>
               </td>
             </tr>
           ))}
@@ -121,7 +121,7 @@ export function RetentionIllustration() {
           Still using
         </text>
       </svg>
-      <figcaption className="mono mt-2 text-[0.62rem] text-accent-ink">Illustration · not measured data</figcaption>
+      <figcaption className="mono mt-2 text-[0.6875rem] text-accent-ink">Illustration · not measured data</figcaption>
     </figure>
   );
 }
@@ -175,10 +175,10 @@ export function Flywheel() {
             <span className="sr-only">, {s.title}</span>
           </button>
         ))}
-        <p className="mono absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2 text-center text-[0.62rem] text-muted">Each campaign feeds the next</p>
+        <p className="absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2 text-center text-xs text-muted">Each campaign feeds the next</p>
       </div>
       <div aria-live="polite">
-        <p className="mono text-xs text-accent-ink">Step {String(i + 1).padStart(2, "0")} of 04</p>
+        <p className="text-sm font-semibold text-accent-ink">Step {i + 1} of 4</p>
         <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{LOOP[i].title}</h3>
         <p className="mt-3 max-w-md text-lg text-muted">{LOOP[i].detail}</p>
         <ol className="mt-6 space-y-1.5 text-sm">
@@ -284,7 +284,7 @@ export function RequestForm() {
               <input type="radio" name="goal" value={v} checked={goal === v} onChange={() => setGoal(v)} className="mt-1 accent-[var(--color-accent)]" />
               <span>
                 <span className="block font-semibold">{label}</span>
-                <span className="mono text-[0.62rem] text-cream/75">{note}</span>
+                <span className="mono text-[0.6875rem] text-cream/75">{note}</span>
               </span>
             </label>
           ))}
