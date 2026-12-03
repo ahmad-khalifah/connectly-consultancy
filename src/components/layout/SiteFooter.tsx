@@ -17,7 +17,7 @@ const COLUMNS = [
     title: "What we do",
     links: [
       { label: "Connectly Intelligence", href: "/platform" },
-      { label: "Solutions", href: "/solutions" },
+      { label: "What we do", href: "/solutions" },
       { label: "Industries", href: "/industries" },
       { label: "Market Opportunities", href: "/market-opportunities" },
       { label: "Market Opportunity Assessment", href: "/market-opportunities/assessment" },

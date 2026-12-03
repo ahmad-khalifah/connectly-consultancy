@@ -50,7 +50,7 @@ export function SectorIntelligenceView({ sector, region, maxNational = 6 }: { se
         <section key={s.indicator.id} aria-label={`${s.indicator.label} by region`}>
           <h3 className="text-xl font-semibold">{s.indicator.label}, by region</h3>
           <div className="mt-5 max-w-2xl">
-            <PlaceBars series={s} color="var(--color-accent)" />
+            <PlaceBars series={s} color="var(--color-pine)" />
           </div>
         </section>
       ))}

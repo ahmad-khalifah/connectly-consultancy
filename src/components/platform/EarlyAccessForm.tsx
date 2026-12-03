@@ -72,7 +72,7 @@ export function EarlyAccessForm({ sectors }: { sectors: { value: string; label: 
 
   if (state === "sent")
     return (
-      <div role="status" className="rounded-xl bg-paper p-8 text-ink">
+      <div role="status" className="rounded-xl border border-line bg-canvas p-8 text-ink">
         <h3 className="text-2xl font-semibold">You’re on the early access list</h3>
         <p className="mt-3">We’ll email you as features open, starting with the sectors and states you told us about. A confirmation is on its way to your inbox.</p>
       </div>
@@ -94,7 +94,7 @@ export function EarlyAccessForm({ sectors }: { sectors: { value: string; label: 
   );
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6 rounded-xl bg-paper p-6 text-ink sm:p-8">
+    <form onSubmit={submit} noValidate className="space-y-6 rounded-xl border border-line bg-canvas p-6 text-ink sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {input("name", "Your name", { required: true, autoComplete: "name" })}
         {input("email", "Work email", { required: true, type: "email", autoComplete: "email" })}

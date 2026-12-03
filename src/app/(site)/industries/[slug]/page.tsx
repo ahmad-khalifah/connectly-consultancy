@@ -59,7 +59,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           </div>
           <ul className="space-y-4">
             {industry.questions.map((q) => (
-              <li key={q} className="border-l-2 border-accent pl-5 text-lg">
+              <li key={q} className="border-l-2 border-ink/30 pl-5 text-lg">
                 {q}
               </li>
             ))}

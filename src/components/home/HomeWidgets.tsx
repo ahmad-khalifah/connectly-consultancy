@@ -77,9 +77,9 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
                 <span className="block text-xs text-muted">{r.source}</span>
                 <span className={`mono mt-1.5 inline-block rounded px-1.5 py-0.5 text-[0.6875rem] sm:hidden ${TONE[r.tone]}`}>{r.status}</span>
               </td>
-              <td className="px-2 py-3 text-right font-display text-lg font-bold tabular">{r.value ?? <span className="text-sm font-medium text-muted">Not shown</span>}</td>
+              <td className="px-2 py-3 text-right font-display text-lg font-bold tabular">{r.value ?? <span className="whitespace-nowrap text-sm font-medium text-muted">Not shown</span>}</td>
               <td className="hidden px-4 py-3 sm:table-cell sm:px-5">
-                <span className={`mono inline-block rounded px-1.5 py-0.5 text-[0.6875rem] ${TONE[r.tone]}`}>{r.status}</span>
+                <span className={`mono inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[0.6875rem] ${TONE[r.tone]}`}>{r.status}</span>
               </td>
             </tr>
           ))}
@@ -246,15 +246,15 @@ export function RequestForm() {
 
   if (state === "sent")
     return (
-      <div role="status" className="rounded-xl bg-brand p-6 text-cream sm:p-8">
-        <p className="mono text-xs text-accent-light">Request received</p>
+      <div role="status" className="rounded-xl border border-line bg-canvas p-6 sm:p-8">
+        <p className="mono text-xs text-pine">Request received</p>
         <h3 className="mt-2 text-2xl font-bold">{goal === "market-assessment" ? "We’ll be in touch about your assessment." : "You’re on the early access list."}</h3>
-        <p className="mt-3 text-cream/80">A confirmation is on its way to your inbox. We reply to every request by email.</p>
+        <p className="mt-3 text-muted">A confirmation is on its way to your inbox. We reply to every request by email.</p>
       </div>
     );
 
   const input = (id: string, label: string, opts: { type?: string; autoComplete?: string; hint?: string; required?: boolean } = {}) => (
-    <div className="[&_label]:text-cream [&_p]:text-cream/75 [&_p[role=alert]]:text-accent-light [&_label_span]:text-cream/75">
+    <div>
       <Field id={`rq-${id}`} label={label} hint={opts.hint} required={opts.required ?? true} error={errors[id]}>
         <input
           id={`rq-${id}`}
@@ -270,7 +270,7 @@ export function RequestForm() {
   );
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5 rounded-xl bg-brand p-5 text-cream sm:p-8">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-xl border border-line bg-canvas p-5 sm:p-8">
       <fieldset>
         <legend className="font-medium">Goal</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -280,11 +280,11 @@ export function RequestForm() {
               ["early-access", "Dashboard early access", "In development"],
             ] as const
           ).map(([v, label, note]) => (
-            <label key={v} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${goal === v ? "border-accent-light bg-brand-deep" : "border-cream/25"}`}>
-              <input type="radio" name="goal" value={v} checked={goal === v} onChange={() => setGoal(v)} className="mt-1 accent-[var(--color-accent)]" />
+            <label key={v} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${goal === v ? "border-brand bg-brand-soft" : "border-line bg-paper"}`}>
+              <input type="radio" name="goal" value={v} checked={goal === v} onChange={() => setGoal(v)} className="mt-1 accent-[var(--color-brand)]" />
               <span>
                 <span className="block font-semibold">{label}</span>
-                <span className="mono text-[0.6875rem] text-cream/75">{note}</span>
+                <span className="mono text-[0.6875rem] text-muted">{note}</span>
               </span>
             </label>
           ))}
@@ -303,30 +303,30 @@ export function RequestForm() {
       </div>
       <div>
         <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" name="consent" className="mt-1 accent-[var(--color-accent)]" aria-describedby={errors.consent ? "rq-consent-error" : undefined} />
+          <input type="checkbox" name="consent" className="mt-1 accent-[var(--color-brand)]" aria-describedby={errors.consent ? "rq-consent-error" : undefined} />
           <span>
             Connectly may store these details and email me about this request, as described in the{" "}
-            <a href="/privacy" className="text-accent-light underline">
+            <a href="/privacy" className="text-pine underline">
               privacy notice
             </a>
             .
           </span>
         </label>
         {errors.consent && (
-          <p id="rq-consent-error" role="alert" className="mt-1.5 text-sm font-medium text-accent-light">
+          <p id="rq-consent-error" role="alert" className="mt-1.5 text-sm font-medium text-bad">
             {errors.consent}
           </p>
         )}
       </div>
       {formError && (
-        <p role="alert" className="font-medium text-accent-light">
+        <p role="alert" className="font-medium text-bad">
           {formError}
         </p>
       )}
       <button
         type="submit"
         disabled={state === "sending"}
-        className="w-full rounded-md bg-accent px-5 py-3.5 font-semibold text-brand-deep transition-colors hover:bg-accent-light disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-md bg-brand px-5 py-3.5 font-semibold text-white transition-colors hover:bg-brand-deep disabled:opacity-60 sm:w-auto"
       >
         {state === "sending" ? "Sending…" : goal === "market-assessment" ? "Request market assessment" : "Join early access"}
       </button>

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
-import { AssessmentPreview } from "@/components/home/AssessmentPreview";
-import { PlatformPreview } from "@/components/platform/PlatformPreview";
+import { Flywheel, IntelligenceCard } from "@/components/home/HomeWidgets";
 import { EarlyAccessSection, LayersSection, StatusTag } from "@/components/platform/sections";
 import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { AVAILABLE_NOW, IN_DEVELOPMENT, PLATFORM } from "@/content/platform";
-import { previewLayers } from "@/lib/platform-preview";
+import { intelligencePlaces } from "@/lib/home-data";
 import { EARLY_ACCESS_PATH } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -23,27 +22,27 @@ const FIELD_RULES = [
 ];
 
 export default function PlatformPage() {
-  const layers = previewLayers();
+  const places = intelligencePlaces();
   return (
     <>
-      <section className="bg-brand-deep text-cream">
+      <section className="bg-canvas">
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div>
             <h1 className="text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-[3.4rem]">{PLATFORM.name}</h1>
-            <p className="mt-5 max-w-lg text-lg text-cream/80 sm:text-xl">
+            <p className="mt-5 max-w-lg text-lg text-muted sm:text-xl">
               Market intelligence for Northern Nigeria, built from published data and data collected on the ground, with a team to act on it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={EARLY_ACCESS_PATH} variant="accent">
                 Request early access
               </ButtonLink>
-              <ButtonLink href="/market-opportunities" variant="ghost">
+              <ButtonLink href="/market-opportunities" variant="secondary">
                 Explore the data
               </ButtonLink>
             </div>
-            <p className="mt-8 max-w-md text-sm text-cream/65">{PLATFORM.status}</p>
+            <p className="mt-8 max-w-md text-sm text-muted">{PLATFORM.status}</p>
           </div>
-          {layers.length > 0 ? <PlatformPreview layers={layers} initialState="kaduna" /> : <AssessmentPreview />}
+          <IntelligenceCard places={places} />
         </Container>
       </section>
 
@@ -98,6 +97,17 @@ export default function PlatformPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section tone="mist" labelledBy="flywheel">
+        <SectionHeading
+          id="flywheel"
+          title="Why it gets better with every campaign"
+          intro="A consultancy starts from zero with each client. Connectly keeps the verified ground data from every campaign, so the platform and the field network become more valuable over time."
+        />
+        <div className="mt-12">
+          <Flywheel />
+        </div>
       </Section>
 
       <EarlyAccessSection title="Help shape Connectly Intelligence" />

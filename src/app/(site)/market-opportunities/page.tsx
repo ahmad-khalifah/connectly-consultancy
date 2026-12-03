@@ -46,13 +46,13 @@ export default async function MarketOpportunitiesPage({ searchParams }: PageProp
         <RegionalComparison key={sector} initialSector={sector} />
       </Section>
 
-      <Section tone="pine" labelledBy="assessment-cta">
+      <Section tone="mist" labelledBy="assessment-cta">
         <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 id="assessment-cta" className="text-3xl font-semibold text-cream sm:text-4xl">
+            <h2 id="assessment-cta" className="text-3xl font-semibold sm:text-4xl">
               See what this means for your product
             </h2>
-            <p className="mt-4 max-w-xl text-lg text-cream/80">
+            <p className="mt-4 max-w-xl text-lg text-muted">
               The Market Opportunity Assessment takes your product, customers, smartphone and internet requirements and target states, and returns customer segments, the relevant evidence, adoption barriers, states worth investigating and acquisition channels, with every assumption stated.
             </p>
           </div>
@@ -70,7 +70,7 @@ export default async function MarketOpportunitiesPage({ searchParams }: PageProp
             <SectionHeading id="sources-h" title="Our data standard" intro="Credibility matters more than a full-looking dashboard." />
             <ul className="mt-8 space-y-4">
               {STANDARD.map((s) => (
-                <li key={s} className="border-l-2 border-accent pl-4">
+                <li key={s} className="border-l-2 border-ink/30 pl-4">
                   {s}
                 </li>
               ))}

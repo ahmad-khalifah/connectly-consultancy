@@ -53,16 +53,16 @@ export function LayersSection({ id = "how-it-works", tone = "paper" }: { id?: st
 export function EarlyAccessSection({ title = "Request early access" }: { title?: string }) {
   const sectors = [...INDUSTRIES.map((i) => ({ value: i.slug, label: i.name })), { value: "other", label: "Other" }];
   return (
-    <section id="early-access" aria-labelledby="early-access-title" className="scroll-mt-20 bg-brand py-16 text-cream sm:py-24">
+    <section id="early-access" aria-labelledby="early-access-title" className="scroll-mt-20 border-t border-line bg-paper py-16 sm:py-24">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.25fr] lg:px-8">
         <div>
           <h2 id="early-access-title" className="text-3xl font-semibold sm:text-4xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-md text-lg text-cream/80">
+          <p className="mt-4 max-w-md text-lg text-muted">
             We’re opening Connectly Intelligence to a small group of companies expanding into Northern Nigeria. Early users shape what we build and which states we cover first.
           </p>
-          <ul className="mt-8 space-y-3 text-cream/90">
+          <ul className="mt-8 space-y-3 text-ink/85">
             <li>Free to join. No commitment.</li>
             <li>We start with the sectors and states early users ask for.</li>
             <li>The assessment and regional data are already open to everyone.</li>

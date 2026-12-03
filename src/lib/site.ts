@@ -1,13 +1,10 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-/** Main links. The first five show in the desktop header; all show in the mobile menu. */
+/** Main links, kept short for first-time visitors. */
 export const NAV: { label: string; href: string }[] = [
-  { label: "Intelligence", href: "/platform" },
-  { label: "Field Ops", href: "/#field-ops" },
+  { label: "What we do", href: "/solutions" },
   { label: "Market data", href: "/market-opportunities" },
-  { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Contact", href: "/contact" },
 ];
 

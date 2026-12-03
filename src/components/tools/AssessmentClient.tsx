@@ -188,7 +188,7 @@ function ReportView({ report }: { report: AssessmentReport }) {
         {report.sections.map((s) => (
           <section key={s.id} id={`section-${s.id}`} aria-labelledby={`h-${s.id}`} className="scroll-mt-20 break-inside-avoid-page">
             <h3 id={`h-${s.id}`} className="text-xl font-semibold">
-              <span className="tabular text-accent-ink">{s.id}.</span> {s.title}
+              <span className="tabular text-pine">{s.id}.</span> {s.title}
             </h3>
             {s.intro && <p className="mt-1 text-sm text-muted">{s.intro}</p>}
             <div className="mt-4">

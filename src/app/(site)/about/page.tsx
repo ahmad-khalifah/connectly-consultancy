@@ -15,7 +15,7 @@ const PRINCIPLES = [
   { title: "Commercial first", detail: "We start from your product and your customers, not from maps or administrative data. Everything we research has to answer a business question." },
   { title: "Evidence you can check", detail: "Every figure we show names its source, its year and who it describes. If reliable data does not exist, we say so and plan the research to fill the gap." },
   { title: "Local by default", detail: "Markets are made by people: traders, associations, community leaders and institutions. Our work starts with them." },
-  { title: "Quality matters more than volume", detail: "200 engaged paying customers is a stronger signal than 2,000 sign-ups who never return. We stay with you until customers are using your product, not just until the report is delivered." },
+  { title: "Measure what lasts", detail: "A sign-up is a promise. A returning customer is proof. We stay with you until customers are using your product, not just until the report is delivered." },
 ];
 
 function initials(name: string) {
@@ -40,7 +40,7 @@ function Profile({ m, large }: { m: TeamMember; large?: boolean }) {
       </div>
       <div>
         <h3 className={`${large ? "text-xl" : "text-lg"} font-semibold`}>{m.name}</h3>
-        <p className="text-sm font-medium text-accent-ink">{m.title}</p>
+        <p className="text-sm font-medium text-pine">{m.title}</p>
         <p className="mt-2 text-muted">{m.bio}</p>
       </div>
     </article>
@@ -61,7 +61,7 @@ export default function AboutPage() {
         <SectionHeading id="how-we-work" title="How we work" />
         <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="border-l-2 border-accent pl-5">
+            <div key={p.title} className="border-l-2 border-ink/30 pl-5">
               <h3 className="text-xl font-semibold">{p.title}</h3>
               <p className="mt-2 text-muted">{p.detail}</p>
             </div>
@@ -74,13 +74,13 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
             <SectionHeading id="experience-h" title="Experience" intro="An example of our work on the ground." />
             <article className="rounded-xl bg-paper p-7 sm:p-9">
-              <p className="text-sm font-medium text-accent-ink">Mobility and transportation</p>
+              <p className="text-sm font-medium text-pine">Mobility and transportation</p>
               <h3 className="mt-2 text-2xl font-semibold">{cs.title}</h3>
               <p className="mt-4">{cs.challenge}</p>
               <h4 className="mt-6 font-semibold">What the work involved</h4>
               <ul className="mt-3 space-y-2">
                 {cs.work.map((w) => (
-                  <li key={w} className="border-l-2 border-accent pl-4 text-ink/90">
+                  <li key={w} className="border-l-2 border-ink/30 pl-4 text-ink/90">
                     {w}
                   </li>
                 ))}

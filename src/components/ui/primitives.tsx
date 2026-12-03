@@ -19,10 +19,10 @@ export function Section({
   labelledBy?: string;
 }) {
   const tones = {
-    paper: "bg-paper",
+    paper: "bg-canvas",
     mist: "bg-mist",
-    pine: "bg-brand-deep text-cream",
-    brand: "bg-brand text-cream",
+    pine: "bg-mist",
+    brand: "bg-mist",
   };
   return (
     <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-16 sm:py-24 ${className}`}>
@@ -36,9 +36,9 @@ type ButtonVariant = "primary" | "secondary" | "light" | "ghost" | "accent";
 const BUTTON: Record<ButtonVariant, string> = {
   primary: "bg-brand text-white hover:bg-brand-deep",
   secondary: "border border-ink/20 bg-paper text-ink hover:border-ink",
-  light: "bg-white text-brand-deep hover:bg-accent-soft",
+  light: "bg-white text-brand-deep hover:bg-brand-soft",
   ghost: "border border-cream/40 text-cream hover:border-cream hover:bg-white/10",
-  accent: "bg-accent text-brand-deep hover:bg-accent-light",
+  accent: "bg-brand text-white hover:bg-brand-deep",
 };
 
 export function ButtonLink({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: ButtonVariant; className?: string }) {
@@ -55,7 +55,7 @@ export function buttonClass(variant: ButtonVariant = "primary") {
 
 export function PageHeader({ title, intro, children, breadcrumb }: { title: string; intro?: string; children?: ReactNode; breadcrumb?: { label: string; href: string }[] }) {
   return (
-    <div className="border-b border-line bg-paper">
+    <div className="border-b border-line bg-canvas">
       <Container className="pb-12 pt-12 sm:pb-16 sm:pt-16">
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted">
@@ -97,20 +97,20 @@ export function Notice({ children, tone = "info" }: { children: ReactNode; tone?
 
 export function ContactBand({ title = "Ready to reach customers in Northern Nigeria?", intro = "Tell us what you’re building and who you want to reach. We’ll come back with a practical view on where to start." }: { title?: string; intro?: string }) {
   return (
-    <section className="bg-brand py-16 text-cream sm:py-20" aria-labelledby="contact-band">
+    <section className="border-t border-line bg-brand-soft py-16 sm:py-20" aria-labelledby="contact-band">
       <Container className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <h2 id="contact-band" className="text-3xl font-semibold sm:text-4xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-cream/80">{intro}</p>
+          <p className="mt-4 max-w-xl text-lg text-muted">{intro}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <ButtonLink href="/contact" variant="accent">
             Talk to our team
           </ButtonLink>
-          <ButtonLink href="/market-opportunities" variant="ghost">
-            Explore market opportunities
+          <ButtonLink href="/market-opportunities" variant="secondary">
+            Explore market data
           </ButtonLink>
         </div>
       </Container>
