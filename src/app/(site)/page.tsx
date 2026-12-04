@@ -11,8 +11,6 @@ import { PHOTOS } from "@/content/photos";
 import { mapLayer } from "@/lib/home-data";
 import { ASSESSMENT_PATH } from "@/lib/site";
 
-import fieldTeam from "../../../public/images/field-team.jpg";
-
 const STEPS = [
   {
     title: "Find your customers",
@@ -58,19 +56,9 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <figure>
-            <div className="relative aspect-[4/5] max-h-[min(78vh,720px)] w-full overflow-hidden rounded-[10px] sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image
-                src={fieldTeam}
-                alt="Two members of the Connectly field team in blue vests walking through a market corridor between fabric stalls"
-                fill
-                priority
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover object-[50%_40%] [filter:contrast(1.06)_saturate(0.94)]"
-              />
-            </div>
-            <figcaption className="mt-2 text-[0.8125rem] text-muted">Our field team at work in a market.</figcaption>
-          </figure>
+          <div className="relative aspect-square w-full max-w-[560px] overflow-hidden rounded-[10px] lg:justify-self-end">
+            <Image src={PHOTOS.kakaki.src} alt={PHOTOS.kakaki.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+          </div>
         </Container>
       </section>
 
@@ -94,16 +82,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Principle, over Sabon Gari Market */}
-      <section aria-labelledby="principle" className="relative isolate overflow-hidden bg-ink text-paper">
-        <Image src={PHOTOS.sabonGari.src} alt={PHOTOS.sabonGari.alt} fill sizes="100vw" className="-z-10 object-cover [filter:contrast(1.06)_saturate(0.9)]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-scrim)_0%,var(--color-scrim-mid)_55%,var(--color-scrim-soft)_100%)]" />
-        <Container className="py-24 sm:py-36">
-          <h2 id="principle" className="max-w-[18ch] text-[2.25rem] text-paper sm:text-[3.5rem]">
+      {/* Principle */}
+      <section aria-labelledby="principle" className="border-t border-line bg-mist">
+        <Container className="py-20 sm:py-28">
+          <h2 id="principle" className="max-w-[18ch] text-[2.25rem] sm:text-[3.5rem]">
             {QUALITY_PRINCIPLE.title}
           </h2>
-          <p className="mt-5 text-xl text-paper/85 sm:text-2xl">{QUALITY_PRINCIPLE.detail}</p>
-          <p className="mt-10 text-[0.8125rem] text-paper/70">{PHOTOS.sabonGari.caption}</p>
+          <p className="mt-5 text-xl text-muted sm:text-2xl">{QUALITY_PRINCIPLE.detail}</p>
         </Container>
       </section>
 
@@ -124,6 +109,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <Image src={PHOTOS.traderPhone.src} alt={PHOTOS.traderPhone.alt} placeholder="blur" className="mt-8 h-auto w-full max-w-[236px] rounded-[10px]" />
           </div>
           <ol className="ruled">
             {STEPS.map((s, i) => (
@@ -147,10 +133,8 @@ export default function Home() {
         <section aria-labelledby="proof" className="border-t border-line bg-paper py-16 sm:py-24">
           <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             <figure className="order-2 lg:order-1">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-mist">
-                <Image src={PHOTOS.kekeMinna.src} alt={PHOTOS.kekeMinna.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover [filter:contrast(1.06)_saturate(0.94)]" />
-              </div>
-              <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.kekeMinna.caption}</figcaption>
+              <Image src={PHOTOS.kekeYard.src} alt={PHOTOS.kekeYard.alt} placeholder="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full rounded-[10px]" />
+              <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.kekeYard.caption}</figcaption>
             </figure>
             <div className="order-1 lg:order-2">
               <h2 id="proof" className="text-[2.25rem] sm:text-[3rem]">

@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { Logo } from "@/components/ui/Logo";
 import { COMPANY } from "@/content/company";
-import { PHOTOS } from "@/content/photos";
 
 const COLUMNS = [
   {
@@ -76,23 +75,6 @@ export function SiteFooter() {
           </p>
           <p>Figures on this site come from the sources named beside them.</p>
         </div>
-        <p data-credits className="mt-4 text-xs text-cream/70">
-          Photographs: field team, Connectly.{" "}
-          {Object.values(PHOTOS).map((p, i, all) => (
-            <span key={p.page}>
-              <a href={p.page} className="underline underline-offset-2 hover:text-cream">
-                {p.caption.replace(/\.$/, "")}
-              </a>{" "}
-              by {p.author}
-              {i < all.length - 1 ? ", " : ""}
-            </span>
-          ))}
-          , via Wikimedia Commons,{" "}
-          <a href={PHOTOS.sabonGari.licence.url} className="underline underline-offset-2 hover:text-cream">
-            {PHOTOS.sabonGari.licence.name}
-          </a>
-          .
-        </p>
       </div>
     </footer>
   );
