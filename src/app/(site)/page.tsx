@@ -41,12 +41,16 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: the field team at work */}
-      <section className="bg-canvas">
-        <Container className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-14">
+      {/* Hero: the headline over the kakaki player, faded into the page */}
+      <section className="relative isolate overflow-hidden bg-canvas">
+        <div className="fade-left absolute inset-y-0 right-0 -z-20 w-full lg:w-[62%]">
+          <Image src={PHOTOS.kakaki.src} alt={PHOTOS.kakaki.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-[70%_35%] opacity-35 lg:object-[60%_40%] lg:opacity-70" />
+        </div>
+        <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
+        <Container className="flex min-h-[560px] items-center py-16 sm:min-h-[620px] sm:py-24 lg:min-h-[680px]">
           <div className="max-w-xl">
             <h1 className="text-[2.75rem] leading-[0.98] sm:text-[4rem] lg:text-[4.75rem]">Take your startup beyond Lagos</h1>
-            <p className="mt-6 max-w-[34ch] text-xl leading-snug text-muted sm:text-[1.375rem]">We win you active users in Northern Nigeria&rsquo;s underserved communities.</p>
+            <p className="mt-6 max-w-[34ch] text-xl leading-snug text-ink-2 sm:text-[1.375rem]">We win you active users in Northern Nigeria&rsquo;s underserved communities.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#request" className="key inline-flex items-center justify-center whitespace-nowrap bg-brand px-6 font-medium text-white hover:bg-ink-2">
                 Talk to our team
@@ -55,9 +59,6 @@ export default function Home() {
                 Get a market assessment
               </Link>
             </div>
-          </div>
-          <div className="relative aspect-square w-full max-w-[560px] overflow-hidden rounded-[10px] lg:justify-self-end">
-            <Image src={PHOTOS.kakaki.src} alt={PHOTOS.kakaki.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
           </div>
         </Container>
       </section>
@@ -83,12 +84,14 @@ export default function Home() {
       </section>
 
       {/* Principle */}
-      <section aria-labelledby="principle" className="border-t border-line bg-mist">
-        <Container className="py-20 sm:py-28">
+      <section aria-labelledby="principle" className="relative isolate overflow-hidden border-t border-line bg-mist">
+        <Image src={PHOTOS.kekeYard.src} alt={PHOTOS.kekeYard.alt} fill placeholder="blur" sizes="100vw" className="-z-20 object-cover object-[50%_60%] opacity-25" />
+        <div aria-hidden className="principle-veil absolute inset-0 -z-10" />
+        <Container className="py-24 sm:py-36">
           <h2 id="principle" className="max-w-[18ch] text-[2.25rem] sm:text-[3.5rem]">
             {QUALITY_PRINCIPLE.title}
           </h2>
-          <p className="mt-5 text-xl text-muted sm:text-2xl">{QUALITY_PRINCIPLE.detail}</p>
+          <p className="mt-5 text-xl text-ink-2 sm:text-2xl">{QUALITY_PRINCIPLE.detail}</p>
         </Container>
       </section>
 
@@ -109,7 +112,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Image src={PHOTOS.traderPhone.src} alt={PHOTOS.traderPhone.alt} placeholder="blur" className="mt-8 h-auto w-full max-w-[236px] rounded-[10px]" />
+            <Image src={PHOTOS.trader.src} alt={PHOTOS.trader.alt} className="fade-cut mt-10 h-auto w-[163px]" />
           </div>
           <ol className="ruled">
             {STEPS.map((s, i) => (
@@ -131,16 +134,18 @@ export default function Home() {
       {/* Proof: the keke record */}
       {caseStudy && (
         <section aria-labelledby="proof" className="border-t border-line bg-paper py-16 sm:py-24">
-          <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
-            <figure className="order-2 lg:order-1">
-              <Image src={PHOTOS.kekeYard.src} alt={PHOTOS.kekeYard.alt} placeholder="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full rounded-[10px]" />
-              <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.kekeYard.caption}</figcaption>
-            </figure>
-            <div className="order-1 lg:order-2">
+          <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+            <div>
               <h2 id="proof" className="text-[2.25rem] sm:text-[3rem]">
                 From the field
               </h2>
-              <article className="mt-8 overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_var(--color-ink),0_24px_44px_-20px_var(--color-lift)]">
+              <p className="mt-4 max-w-[40ch] text-lg text-muted">{caseStudy.challenge}</p>
+              <Link href="/about#experience" className="mt-6 inline-block font-medium underline underline-offset-4 hover:text-ink-2">
+                Read the case study
+              </Link>
+            </div>
+            <div>
+              <article className="overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_var(--color-ink),0_24px_44px_-20px_var(--color-lift)]">
                 <header className="bg-ink px-5 py-3 text-paper">
                   <h3 className="text-[1.25rem] tracking-[-0.02em] text-paper">{caseStudy.title}</h3>
                 </header>
@@ -161,9 +166,6 @@ export default function Home() {
                   </div>
                 </dl>
               </article>
-              <Link href="/about#experience" className="mt-6 inline-block font-medium underline underline-offset-4 hover:text-ink-2">
-                Read the case study
-              </Link>
             </div>
           </Container>
         </section>

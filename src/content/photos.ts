@@ -1,20 +1,20 @@
 import kakaki from "../../public/images/kakaki.jpg";
 import kekeYard from "../../public/images/keke-yard.jpg";
-import traderPhone from "../../public/images/trader-phone.jpg";
+import trader from "../../public/images/trader-cutout.png";
 
 /**
- * Photographs on the site, supplied by Connectly and used with permission. They are small
- * originals (640px, 236px and 1080px wide), so each is shown no larger than its own size.
- * Replace with larger originals when available.
+ * Photographs on the site, supplied by Connectly and used with permission. The kakaki player
+ * and the keke yard sit faded behind text; the trader is cut out from her background
+ * (transparent PNG) and shown small, since the original is only 236px.
  */
 export const PHOTOS = {
   kakaki: {
     src: kakaki,
     alt: "A kakaki player in a white robe and orange turban sounding the long ceremonial trumpet against the sky",
   },
-  traderPhone: {
-    src: traderPhone,
-    alt: "A woman at her market stall smiling as she uses a smartphone",
+  trader: {
+    src: trader,
+    alt: "A woman in a headscarf smiling as she uses a smartphone",
   },
   kekeYard: {
     src: kekeYard,
