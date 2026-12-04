@@ -23,19 +23,20 @@ type Mode = "public" | "ground";
 const [, , VW, VH] = MAP.viewBox.split(" ").map(Number);
 const CITY_ORDER = ["kano", "kaduna", "abuja", "jos", "sokoto", "maiduguri"] as const;
 
-/** Fill for a state on the dark panel: brighter green for a higher published value. */
-function fill(v: number | undefined) {
-  if (v === undefined) return "#123f32";
-  if (v < 15) return "#14473a";
-  if (v < 30) return "#1d5a48";
-  if (v < 50) return "#2f7259";
-  return "#4f8f76";
+/** Pale field tints for the published value: a survey sheet, not a heat map. */
+function tint(v: number | undefined) {
+  if (v === undefined) return "var(--color-map-blank)";
+  if (v < 15) return "var(--color-map-0)";
+  if (v < 30) return "var(--color-map-1)";
+  if (v < 50) return "var(--color-map-2)";
+  return "var(--color-map-3)";
 }
 
 /**
- * The hero map: real GRID3 state boundaries for the 19 northern states and the FCT, with six
- * cities. "Public data" colours each state by a published survey figure. "Connectly ground
- * layer" shows where field data will appear, and says plainly that none is published yet.
+ * Northern Nigeria drawn as a survey sheet: real GRID3 state boundaries for the 19 northern
+ * states and the FCT, six cities pinned, and a record card for the selected city.
+ * "Published data" tints each state by a published survey figure; "Our field layer" shows
+ * where Connectly's own field records will sit, and says plainly that none are published yet.
  */
 export function NorthMap({ values, meta }: { values: Record<string, MapStateValue>; meta: MapLayerMeta | null }) {
   const [mode, setMode] = useState<Mode>(meta ? "public" : "ground");
@@ -45,108 +46,104 @@ export function NorthMap({ values, meta }: { values: Record<string, MapStateValu
   const ground = mode === "ground";
 
   return (
-    <div className="rounded-xl border border-cream/10 bg-brand p-3 sm:p-5">
-      <div role="radiogroup" aria-label="Map layer" className="grid grid-cols-2 gap-1 rounded-lg bg-brand-deep p-1">
-        {(
-          [
-            ["public", "Public / macro data"],
-            ["ground", "Connectly ground layer"],
-          ] as const
-        ).map(([m, label]) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={mode === m}
-            disabled={m === "public" && !meta}
-            onClick={() => setMode(m)}
-            className={`rounded-md px-2 py-2 text-[0.8rem] font-semibold transition-colors sm:text-sm ${mode === m ? "bg-cream text-brand-deep" : "text-cream/80 hover:text-cream"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="relative mt-3">
-        <svg viewBox={MAP.viewBox} className="map-draw block h-auto w-full" role="img" aria-label={ground ? "Map of Northern Nigeria with planned field data locations" : `Map of Northern Nigeria coloured by ${meta?.label ?? "published data"}`}>
-          {Object.entries(MAP.states).map(([slug, d], i) => (
-            <path
-              key={slug}
-              d={d}
-              data-state={slug}
-              fill={ground ? "#0f4033" : fill(values[slug]?.value)}
-              stroke={slug === c.state ? "#f08a45" : "rgba(245,239,228,0.28)"}
-              strokeWidth={slug === c.state ? 3 : 1.2}
-              style={{ animationDelay: `${i * 25}ms`, transition: "fill 300ms" }}
-            />
-          ))}
-          {ground &&
-            CITY_ORDER.map((k) => {
-              const [x, y] = MAP.cities[k].xy;
-              return <circle key={k} cx={x} cy={y} r={38} fill="none" stroke="#f08a45" strokeWidth={2} strokeDasharray="6 7" opacity={0.85} />;
-            })}
-        </svg>
-        {CITY_ORDER.map((k) => {
-          const m = MAP.cities[k];
-          const [x, y] = m.xy;
-          const sel = k === city;
-          // Maiduguri sits at the eastern edge, so its label goes above and to the left of the dot.
-          const above = k === "maiduguri";
-          const v = values[m.state]?.value;
-          return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
+      <div className="survey-sheet rounded-[10px] border border-line p-3 sm:p-5">
+        <div role="radiogroup" aria-label="Map layer" className="inline-flex rounded-md border border-line bg-paper p-1">
+          {(
+            [
+              ["public", "Published data"],
+              ["ground", "Our field layer"],
+            ] as const
+          ).map(([m, label]) => (
             <button
-              key={k}
+              key={m}
               type="button"
-              aria-pressed={sel}
-              aria-label={`${m.name}${!ground && v !== undefined ? `, ${values[m.state].name} ${v}%` : ""}`}
-              onClick={() => setCity(k)}
-              style={{ left: `${(x / VW) * 100}%`, top: `${(y / VH) * 100}%` }}
-              className={`group absolute flex ${above ? "-translate-x-[calc(100%-7px)] -translate-y-[calc(100%-7px)] flex-col-reverse items-end gap-1" : "-translate-x-[7px] -translate-y-1/2 items-center gap-1.5"}`}
+              role="radio"
+              aria-checked={mode === m}
+              disabled={m === "public" && !meta}
+              onClick={() => setMode(m)}
+              className={`min-h-11 whitespace-nowrap rounded px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${mode === m ? "bg-ink text-paper" : "text-ink hover:bg-mist"}`}
             >
-              <span className={`block h-3.5 w-3.5 shrink-0 rounded-full border-2 ${sel ? "border-cream bg-accent-light" : ground ? "border-accent-light bg-brand-deep" : "border-cream/80 bg-cream/90"}`} />
-              <span className={`mono whitespace-nowrap rounded px-1 py-0.5 text-[0.6875rem] sm:text-xs ${sel ? "bg-cream text-brand-deep" : "bg-brand-deep/80 text-cream"}`}>
-                {m.name}
-                {!ground && v !== undefined && <span className="hidden sm:inline"> {v}%</span>}
-              </span>
+              {label}
             </button>
-          );
-        })}
-        {ground && (
-          <p className="mono absolute inset-x-0 bottom-1 mx-auto w-fit max-w-[92%] rounded bg-brand-deep/90 px-2 py-1 text-center text-[0.6875rem] text-accent-light sm:text-xs">
-            In development · no field data published yet
-          </p>
-        )}
+          ))}
+        </div>
+
+        <div className="relative mt-4">
+          <svg viewBox={MAP.viewBox} className="block h-auto w-full" role="img" aria-label={ground ? "Survey map of Northern Nigeria with planned field record locations" : `Survey map of Northern Nigeria shaded by ${meta?.label ?? "published data"}`}>
+            {Object.entries(MAP.states).map(([slug, d]) => (
+              <path key={slug} d={d} strokeOpacity={0.45} strokeWidth={1.1} style={{ fill: ground ? "var(--color-map-blank)" : tint(values[slug]?.value), stroke: "var(--color-ink)", transition: "fill 300ms" }} />
+            ))}
+            {/* The selected state, edged like a title plan. */}
+            <path d={MAP.states[c.state as keyof typeof MAP.states]} fill="none" strokeWidth={3.5} strokeLinejoin="round" style={{ stroke: "var(--color-accent)" }} />
+            {ground &&
+              CITY_ORDER.map((k) => {
+                const [x, y] = MAP.cities[k].xy;
+                return <circle key={k} cx={x} cy={y} r={34} fill="none" strokeWidth={1.5} strokeDasharray="5 6" style={{ stroke: "var(--color-ink)" }} />;
+              })}
+          </svg>
+          {CITY_ORDER.map((k, i) => {
+            const m = MAP.cities[k];
+            const [x, y] = m.xy;
+            const sel = k === city;
+            // Maiduguri sits on the eastern edge, so its tag goes above and to the left of the pin.
+            const left = k === "maiduguri";
+            const v = values[m.state]?.value;
+            return (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={sel}
+                aria-label={`${m.name}${!ground && v !== undefined ? `, ${values[m.state].name} ${v}%` : ""}`}
+                onClick={() => setCity(k)}
+                style={{ left: `${(x / VW) * 100}%`, top: `${(y / VH) * 100}%`, animationDelay: `${i * 90}ms` }}
+                className={`pin-land absolute flex ${left ? "-translate-x-[calc(100%-6px)] -translate-y-[calc(100%-6px)] flex-col-reverse items-end gap-1" : "-translate-x-[6px] -translate-y-1/2 items-center gap-1.5"}`}
+              >
+                <span className={`block h-3 w-3 shrink-0 rounded-full border-2 ${sel ? "border-ink bg-accent" : "border-paper bg-ink"}`} />
+                <span className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[0.75rem] font-medium leading-tight ${sel ? "bg-ink text-paper" : "bg-paper/90 text-ink ring-1 ring-line"}`}>
+                  {m.name}
+                  {!ground && v !== undefined && <span className="num hidden sm:inline"> {v}%</span>}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-[0.8125rem] text-muted">Boundaries: GRID3 (CC BY 4.0). Tap a city to open its record.</p>
       </div>
 
-      <div className="mt-3 rounded-lg bg-brand-deep p-4" aria-live="polite">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="font-display text-lg font-bold text-cream">{c.name}</p>
-          <p className="mono text-xs text-cream/75">{st ? `${st.name} · ${st.region}` : ""}</p>
-        </div>
-        {!ground && meta && st && (
-          <p className="mt-2 text-sm text-cream/85">
-            <span className="font-display text-2xl font-bold text-accent-light tabular">{st.value}%</span> {meta.label.toLowerCase()}, {meta.population}. State estimate.
-          </p>
-        )}
-        {ground && <p className="mt-2 text-sm text-cream/85">Verified points from Connectly campaigns will appear here: sign-ups, first use and who is still active, by town.</p>}
-        <dl className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-md bg-cream/10 sm:grid-cols-3">
+      {/* The record card for the selected city. */}
+      <article className="overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_var(--color-ink),0_24px_44px_-20px_var(--color-lift)]" aria-live="polite">
+        <header className="flex items-baseline justify-between gap-3 bg-ink px-4 py-3 text-paper">
+          <h3 className="text-[1.375rem] tracking-[-0.02em] text-paper">{c.name}</h3>
+          <p className="text-[0.8125rem] text-paper/80">{st ? `${st.name}, ${st.region}` : ""}</p>
+        </header>
+        <dl className="notebook grid grid-cols-2">
+          <div className="col-span-2 border-b border-ink px-4 py-3">
+            <dt className="text-[0.8125rem] font-medium text-muted">{ground ? "Connectly field records" : meta?.label}</dt>
+            <dd className="mt-1">
+              {ground ? (
+                <span className="text-lg font-medium">None published yet</span>
+              ) : st && meta ? (
+                <>
+                  <span className="num text-[2.75rem] leading-none tracking-[-0.03em]">{st.value}%</span>
+                  <span className="mt-1 block text-sm text-muted">{meta.population}, state estimate</span>
+                </>
+              ) : null}
+            </dd>
+          </div>
           {[
-            ["Data confidence", ground ? "No field points yet" : meta ? `Survey · ${meta.statusLabel}` : "—"],
+            ["Source", ground ? "Our campaigns, with consent" : meta ? `${meta.source}, ${meta.period}` : ""],
+            ["Check", ground ? "In development" : meta ? meta.statusLabel : ""],
             ["Field coverage", ground ? "In development" : "Not in this layer"],
-            ["90-day retention", ground ? "Reported per campaign" : "Not measured yet"],
-          ].map(([k, v]) => (
-            <div key={k} className="bg-brand-deep px-3 py-2">
-              <dt className="mono text-[0.6875rem] text-cream/75">{k}</dt>
-              <dd className="mt-0.5 text-[0.8rem] font-medium text-cream">{v}</dd>
+            ["90-day retention", "Not measured yet"],
+          ].map(([k, v], i) => (
+            <div key={k} className={`px-4 py-3 ${i % 2 === 0 ? "border-r border-ink" : ""} ${i < 2 ? "border-b border-ink" : ""}`}>
+              <dt className="text-[0.8125rem] font-medium text-muted">{k}</dt>
+              <dd className="mt-0.5 text-[0.9375rem] font-medium">{v}</dd>
             </div>
           ))}
         </dl>
-        {!ground && meta && (
-          <p className="mt-3 text-xs text-cream/75">
-            {meta.source}, {meta.period}. Boundaries: GRID3 (CC BY 4.0).
-          </p>
-        )}
-      </div>
+      </article>
     </div>
   );
 }

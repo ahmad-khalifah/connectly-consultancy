@@ -15,7 +15,7 @@ const TONES = ["paper", "mist", "paper"] as const;
 export default function SolutionsPage() {
   return (
     <>
-      <PageHeader title="What we do" intro="Three steps: find your customers with Connectly Intelligence, enter the market through the right partners, then keep those customers using your product. Use one step or all three.">
+      <PageHeader title="What we do" intro="We help new tech startups grow in Northern Nigeria’s underserved communities, in three steps: find your customers with Connectly Intelligence, enter the market through the right partners, then keep those customers using your product. Use one step or all three.">
         <nav aria-label="Capabilities" className="mt-8 flex flex-wrap gap-3">
           {CAPABILITIES.map((c) => (
             <Link key={c.slug} href={`#${c.slug}`} className="rounded-md border border-line px-4 py-2 text-sm font-medium hover:border-brand hover:text-brand">

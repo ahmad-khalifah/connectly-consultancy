@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/ui/Logo";
-import { ASSESSMENT_PATH, NAV } from "@/lib/site";
+import { NAV } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,8 +50,8 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href={ASSESSMENT_PATH} className="whitespace-nowrap rounded-md bg-brand px-3 py-2 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-brand-deep sm:px-4 sm:text-sm">
-            Get an assessment
+          <Link href="/#request" className="key inline-flex min-h-10 items-center whitespace-nowrap bg-brand px-3.5 text-[0.875rem] font-medium text-white hover:bg-ink-2 sm:min-h-11 sm:px-4">
+            Talk to our team
           </Link>
           <button type="button" className="rounded-md p-2 text-ink md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>

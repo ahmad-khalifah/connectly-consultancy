@@ -1,6 +1,6 @@
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/red-hat-display";
+import "@fontsource-variable/red-hat-text";
+import "@fontsource-variable/red-hat-mono";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Connectly",
     locale: "en_NG",
-    title: "Expand into Northern Nigeria with confidence",
+    title: "Take your startup beyond Lagos",
     description: COMPANY.intro,
   },
-  twitter: { card: "summary_large_image", title: "Expand into Northern Nigeria with confidence", description: COMPANY.intro },
+  twitter: { card: "summary_large_image", title: "Take your startup beyond Lagos", description: COMPANY.intro },
   alternates: { canonical: "/" },
 };
 

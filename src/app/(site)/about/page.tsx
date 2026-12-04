@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ContactBand, Notice, PageHeader, Section, SectionHeading } from "@/components/ui/primitives";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { COMPANY, TEAM, type TeamMember } from "@/content/company";
+import { PHOTOS } from "@/content/photos";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -54,9 +55,16 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="We help companies reach customers across Northern Nigeria"
-        intro={`${COMPANY.legalName} is a market access, market intelligence and business expansion company. We help technology companies and startups understand customers, identify commercial opportunities and carry out expansion.`}
+        title="We help new tech startups reach Northern Nigeria"
+        intro={`${COMPANY.legalName} helps new tech startups reach underserved communities in Northern Nigeria and turn them into active users, with market intelligence, market entry and field teams that stay until people use the product.`}
       />
+      <figure className="mx-auto w-full max-w-7xl px-5 pt-10 lg:px-8">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-[10px] bg-mist">
+          {/* eslint-disable-next-line @next/next/no-img-element -- licensed photograph served by Wikimedia Commons */}
+          <img src={PHOTOS.dawanau.src} alt={PHOTOS.dawanau.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_55%] [filter:contrast(1.06)_saturate(0.94)]" />
+        </div>
+        <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.dawanau.caption}</figcaption>
+      </figure>
       <Section labelledBy="how-we-work">
         <SectionHeading id="how-we-work" title="How we work" />
         <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">

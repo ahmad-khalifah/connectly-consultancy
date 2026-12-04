@@ -15,7 +15,7 @@ const SECURITY_HEADERS = [
       // Next.js inlines bootstrap scripts; dev mode also needs eval for fast refresh.
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com",
+      "img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org",
       "font-src 'self'",
       // Optional MapLibre basemap tiles (NEXT_PUBLIC_BASEMAP_STYLE_URL) need https.
       "connect-src 'self' https:",
@@ -32,8 +32,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
   },
   async headers() {

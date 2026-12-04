@@ -10,3 +10,6 @@ next-env.d.ts
 public/maplibre/
 .DS_Store
 __pycache__/
+
+# Hallmark design-review records and screenshots
+.hallmark/

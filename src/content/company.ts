@@ -4,9 +4,9 @@
 export const COMPANY = {
   legalName: "Connectly Technologies Ltd",
   brand: "Connectly",
-  positioning: "Market access, market intelligence and expansion for companies growing across Northern Nigeria.",
-  headline: "Expand your business into Northern Nigeria.",
-  intro: "Discover your customers, understand regional opportunities and build a practical pathway to market entry and growth with Connectly.",
+  positioning: "Connectly helps new tech startups reach underserved communities in Northern Nigeria and turn them into active users.",
+  headline: "Take your startup beyond Lagos",
+  intro: "Connectly helps new tech startups reach underserved communities in Northern Nigeria and turn them into active users: we find where your customers are, take you into their communities and stay until people use your product.",
   address: ["38 Ebitu Ukiwe Street", "Jabi", "Abuja"],
   // Public enquiry address, set per deployment (see .env.example). Null hides it.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,

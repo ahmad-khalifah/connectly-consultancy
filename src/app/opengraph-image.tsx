@@ -17,10 +17,10 @@ export default async function OpengraphImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0e3b2e", fontFamily: "Figtree", padding: 72 }}>
         <img src={`data:image/png;base64,${logo.toString("base64")}`} width={276} height={64} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, lineHeight: 1.02, color: "#f5efe4", letterSpacing: -2, maxWidth: 900 }}>Expand your business into Northern Nigeria.</div>
+          <div style={{ fontSize: 76, lineHeight: 1.02, color: "#f5efe4", letterSpacing: -2, maxWidth: 900 }}>Take your startup beyond Lagos</div>
           <div style={{ marginTop: 28, width: 120, height: 8, background: "#e8742c" }} />
         </div>
-        <div style={{ fontSize: 26, color: "#f5efe4", opacity: 0.8 }}>Market intelligence, market entry and active customers</div>
+        <div style={{ fontSize: 26, color: "#f5efe4", opacity: 0.8 }}>Active users for new tech startups in Northern Nigeria</div>
       </div>
     ),
     { ...size, fonts: [{ name: "Figtree", data: font, style: "normal", weight: 700 }] },

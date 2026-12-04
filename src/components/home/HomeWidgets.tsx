@@ -37,7 +37,7 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
     <div className="overflow-hidden rounded-xl border border-line bg-paper">
       <div className="flex items-center justify-between gap-3 bg-brand px-4 py-3 text-cream sm:px-5">
         <p className="font-display font-bold">Connectly Intelligence</p>
-        <p className="mono text-[0.6875rem] text-cream/75">State view · preview</p>
+        <p className="mono text-[0.6875rem] text-cream/75">Preview</p>
       </div>
       <div role="group" aria-label="Choose a state" className="flex gap-1.5 overflow-x-auto border-b border-line px-4 py-3 sm:px-5">
         {places.map((p) => (
@@ -246,8 +246,8 @@ export function RequestForm() {
 
   if (state === "sent")
     return (
-      <div role="status" className="rounded-xl border border-line bg-canvas p-6 sm:p-8">
-        <p className="mono text-xs text-pine">Request received</p>
+      <div role="status" className="rounded-[14px] border border-line bg-paper p-6 sm:p-8">
+        <p className="text-sm font-medium text-muted">Request received</p>
         <h3 className="mt-2 text-2xl font-bold">{goal === "market-assessment" ? "We’ll be in touch about your assessment." : "You’re on the early access list."}</h3>
         <p className="mt-3 text-muted">A confirmation is on its way to your inbox. We reply to every request by email.</p>
       </div>
@@ -270,7 +270,7 @@ export function RequestForm() {
   );
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5 rounded-xl border border-line bg-canvas p-5 sm:p-8">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-[14px] border border-line bg-paper p-5 sm:p-8">
       <fieldset>
         <legend className="font-medium">Goal</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -280,11 +280,11 @@ export function RequestForm() {
               ["early-access", "Dashboard early access", "In development"],
             ] as const
           ).map(([v, label, note]) => (
-            <label key={v} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${goal === v ? "border-brand bg-brand-soft" : "border-line bg-paper"}`}>
+            <label key={v} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${goal === v ? "border-ink bg-mist" : "border-line bg-paper"}`}>
               <input type="radio" name="goal" value={v} checked={goal === v} onChange={() => setGoal(v)} className="mt-1 accent-[var(--color-brand)]" />
               <span>
                 <span className="block font-semibold">{label}</span>
-                <span className="mono text-[0.6875rem] text-muted">{note}</span>
+                <span className="text-[0.8125rem] text-muted">{note}</span>
               </span>
             </label>
           ))}
@@ -326,9 +326,9 @@ export function RequestForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="w-full rounded-md bg-brand px-5 py-3.5 font-semibold text-white transition-colors hover:bg-brand-deep disabled:opacity-60 sm:w-auto"
+        className="key w-full bg-brand px-6 font-medium text-white hover:bg-ink-2 disabled:opacity-60 sm:w-auto"
       >
-        {state === "sending" ? "Sending…" : goal === "market-assessment" ? "Request market assessment" : "Join early access"}
+        {state === "sending" ? "Sending…" : goal === "market-assessment" ? "Request assessment" : "Join early access"}
       </button>
     </form>
   );

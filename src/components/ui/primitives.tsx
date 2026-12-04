@@ -34,8 +34,8 @@ export function Section({
 type ButtonVariant = "primary" | "secondary" | "light" | "ghost" | "accent";
 
 const BUTTON: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-deep",
-  secondary: "border border-ink/20 bg-paper text-ink hover:border-ink",
+  primary: "bg-brand text-white hover:bg-ink-2",
+  secondary: "key-light border border-line bg-paper text-ink hover:border-ink",
   light: "bg-white text-brand-deep hover:bg-brand-soft",
   ghost: "border border-cream/40 text-cream hover:border-cream hover:bg-white/10",
   accent: "bg-brand text-white hover:bg-brand-deep",
@@ -43,14 +43,14 @@ const BUTTON: Record<ButtonVariant, string> = {
 
 export function ButtonLink({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: ButtonVariant; className?: string }) {
   return (
-    <Link href={href} className={`inline-flex items-center justify-center rounded-md px-5 py-3 text-[0.9375rem] font-semibold transition-colors ${BUTTON[variant]} ${className}`}>
+    <Link href={href} className={`key inline-flex items-center justify-center px-5 text-[0.9375rem] font-medium ${BUTTON[variant]} ${className}`}>
       {children}
     </Link>
   );
 }
 
 export function buttonClass(variant: ButtonVariant = "primary") {
-  return `inline-flex items-center justify-center rounded-md px-5 py-3 text-[0.9375rem] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${BUTTON[variant]}`;
+  return `key inline-flex items-center justify-center px-5 text-[0.9375rem] font-medium disabled:cursor-not-allowed disabled:opacity-60 ${BUTTON[variant]}`;
 }
 
 export function PageHeader({ title, intro, children, breadcrumb }: { title: string; intro?: string; children?: ReactNode; breadcrumb?: { label: string; href: string }[] }) {
