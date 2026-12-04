@@ -44,7 +44,7 @@ export default function Home() {
       {/* Hero: the headline over the kakaki player, faded into the page */}
       <section className="relative isolate overflow-hidden bg-canvas">
         <div className="fade-left absolute inset-y-0 right-0 -z-20 w-full lg:w-[62%]">
-          <Image src={PHOTOS.kakaki.src} alt={PHOTOS.kakaki.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-[70%_35%] opacity-35 lg:object-[60%_40%] lg:opacity-70" />
+          <Image src={PHOTOS.kakaki.src} alt={PHOTOS.kakaki.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-[70%_35%] opacity-50 lg:object-[60%_40%] lg:opacity-90" />
         </div>
         <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
         <Container className="flex min-h-[560px] items-center py-16 sm:min-h-[620px] sm:py-24 lg:min-h-[680px]">
@@ -85,7 +85,7 @@ export default function Home() {
 
       {/* Principle */}
       <section aria-labelledby="principle" className="relative isolate overflow-hidden border-t border-line bg-mist">
-        <Image src={PHOTOS.kekeYard.src} alt={PHOTOS.kekeYard.alt} fill placeholder="blur" sizes="100vw" className="-z-20 object-cover object-[50%_60%] opacity-25" />
+        <Image src={PHOTOS.kekeYard.src} alt={PHOTOS.kekeYard.alt} fill placeholder="blur" sizes="100vw" className="-z-20 object-cover object-[50%_60%] opacity-40" />
         <div aria-hidden className="principle-veil absolute inset-0 -z-10" />
         <Container className="py-24 sm:py-36">
           <h2 id="principle" className="max-w-[18ch] text-[2.25rem] sm:text-[3.5rem]">
@@ -112,7 +112,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Image src={PHOTOS.farmer.src} alt={PHOTOS.farmer.alt} placeholder="blur" sizes="(min-width: 1024px) 340px, 80vw" className="feather mt-10 h-auto w-full max-w-[340px]" />
           </div>
           <ol className="ruled">
             {STEPS.map((s, i) => (
