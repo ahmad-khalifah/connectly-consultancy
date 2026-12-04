@@ -96,13 +96,7 @@ export default function Home() {
 
       {/* Principle, over Sabon Gari Market */}
       <section aria-labelledby="principle" className="relative isolate overflow-hidden bg-ink text-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element -- licensed photograph served by Wikimedia Commons */}
-        <img
-          src={PHOTOS.sabonGari.src}
-          alt={PHOTOS.sabonGari.alt}
-          loading="lazy"
-          className="absolute inset-0 -z-10 h-full w-full object-cover [filter:contrast(1.06)_saturate(0.9)]"
-        />
+        <Image src={PHOTOS.sabonGari.src} alt={PHOTOS.sabonGari.alt} fill sizes="100vw" className="-z-10 object-cover [filter:contrast(1.06)_saturate(0.9)]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-scrim)_0%,var(--color-scrim-mid)_55%,var(--color-scrim-soft)_100%)]" />
         <Container className="py-24 sm:py-36">
           <h2 id="principle" className="max-w-[18ch] text-[2.25rem] text-paper sm:text-[3.5rem]">
@@ -154,8 +148,7 @@ export default function Home() {
           <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             <figure className="order-2 lg:order-1">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-mist">
-                {/* eslint-disable-next-line @next/next/no-img-element -- licensed photograph served by Wikimedia Commons */}
-                <img src={PHOTOS.kekeMinna.src} alt={PHOTOS.kekeMinna.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:contrast(1.06)_saturate(0.94)]" />
+                <Image src={PHOTOS.kekeMinna.src} alt={PHOTOS.kekeMinna.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover [filter:contrast(1.06)_saturate(0.94)]" />
               </div>
               <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.kekeMinna.caption}</figcaption>
             </figure>

@@ -60,8 +60,7 @@ export default function AboutPage() {
       />
       <figure className="mx-auto w-full max-w-7xl px-5 pt-10 lg:px-8">
         <div className="relative aspect-[21/9] overflow-hidden rounded-[10px] bg-mist">
-          {/* eslint-disable-next-line @next/next/no-img-element -- licensed photograph served by Wikimedia Commons */}
-          <img src={PHOTOS.dawanau.src} alt={PHOTOS.dawanau.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_55%] [filter:contrast(1.06)_saturate(0.94)]" />
+          <Image src={PHOTOS.dawanau.src} alt={PHOTOS.dawanau.alt} fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover object-[50%_55%] [filter:contrast(1.06)_saturate(0.94)]" />
         </div>
         <figcaption className="mt-2 text-[0.8125rem] text-muted">{PHOTOS.dawanau.caption}</figcaption>
       </figure>
