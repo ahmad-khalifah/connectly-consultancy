@@ -112,7 +112,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Image src={PHOTOS.trader.src} alt={PHOTOS.trader.alt} className="fade-cut mt-10 h-auto w-[163px]" />
+            <Image src={PHOTOS.farmer.src} alt={PHOTOS.farmer.alt} placeholder="blur" sizes="(min-width: 1024px) 340px, 80vw" className="feather mt-10 h-auto w-full max-w-[340px]" />
           </div>
           <ol className="ruled">
             {STEPS.map((s, i) => (

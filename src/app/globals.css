@@ -1,5 +1,5 @@
 /* Hallmark · shape: Field Record · genre: modern-minimal · theme: Furrow (deal 1/3, seed service-helps-new-tech-b628·9289d09e·2026-12-04·r0), brand kept: forest green ink, orange signal · redesign: full (/), restyle (other routes)
- * hero: headline over the kakaki photograph, faded into the page · nav: edge-aligned, wordmark, four links, one action · footer: ink band with credits · imagery: photographs (the owner's, used with permission: kakaki and keke yard faded behind text, the trader cut out with soft edges) · signature: Northern Nigeria drawn as a survey sheet with records pinned on six cities
+ * hero: headline over the kakaki photograph, faded into the page · nav: edge-aligned, wordmark, four links, one action · footer: ink band with credits · imagery: photographs (the owner's, used with permission: kakaki and keke yard faded behind text, a farmer on her phone with feathered edges) · signature: Northern Nigeria drawn as a survey sheet with records pinned on six cities
  * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R2 V3 · weakest: R (Range), the map is the only non-photo object; the ruled lists and the record card carry the rest */
 /* Hallmark · dropped #how · the hero keeps one sentence and two actions; the section stays */
@@ -248,9 +248,7 @@
     mask-image: linear-gradient(to right, transparent 0%, #000 35%);
   }
 }
-.fade-cut {
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%), linear-gradient(to right, #000 78%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%), linear-gradient(to right, #000 78%, transparent 100%);
-  mask-composite: intersect;
+.feather {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
 }
