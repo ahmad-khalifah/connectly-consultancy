@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const PRINCIPLES = [
   { title: "Commercial first", detail: "We start from your product and your customers, not from maps or administrative data. Everything we research has to answer a business question." },
-  { title: "Evidence you can check", detail: "Every figure we show names its source, its year and who it describes. If reliable data does not exist, we say so and plan the research to fill the gap." },
+  { title: "Evidence you can check", detail: "Every figure we show names its source, its year and who it describes. Where public data runs out, our field research fills in the picture." },
   { title: "Local by default", detail: "Markets are made by people: traders, associations, community leaders and institutions. Our work starts with them." },
   { title: "Measure what lasts", detail: "A sign-up is a promise. A returning customer is proof. We stay with you until customers are using your product, not just until the report is delivered." },
 ];

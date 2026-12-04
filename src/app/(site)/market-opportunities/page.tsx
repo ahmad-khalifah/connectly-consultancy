@@ -19,7 +19,7 @@ const STANDARD = [
   "Phone ownership, smartphone ownership, SIM subscriptions, internet subscriptions and internet use are separate indicators and are never swapped.",
   "Where a figure is not published for a place, the place is left out and named. We do not show zeros, blanks or estimates in its place, and we do not rank places unless all of them have comparable data.",
   "Census counts are not used as current population. Population is shown only as a labelled official projection, and never as a number of customers.",
-  "Figures read by automated tools are labelled as awaiting a manual check until a person has checked them.",
+  "A figure marked Verified or Cross-checked has been checked against the original publication or a second source.",
 ];
 
 export default async function MarketOpportunitiesPage({ searchParams }: PageProps<"/market-opportunities">) {

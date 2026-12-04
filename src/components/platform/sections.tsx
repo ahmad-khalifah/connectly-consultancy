@@ -15,7 +15,7 @@ export function StatusTag({ status, light = false }: { status: LayerStatus; ligh
     : live
       ? "bg-good-soft text-good"
       : "bg-accent-soft text-accent-ink";
-  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${tone}`}>{live ? "Available now" : "In development"}</span>;
+  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${tone}`}>{live ? "Available now" : "Coming soon"}</span>;
 }
 
 /** The three layers of Connectly Intelligence and the loop between them. */
@@ -25,7 +25,7 @@ export function LayersSection({ id = "how-it-works", tone = "paper" }: { id?: st
       <SectionHeading
         id={id}
         title="How Connectly Intelligence works"
-        intro="Published data on Northern Nigeria is thin, so we don’t wait for it. Every campaign we run adds verified data, and each new assessment starts from more evidence."
+        intro="Public data on Northern Nigeria only goes so far, so we build our own. Every project we run adds field data, and each new assessment starts from more evidence."
       />
       <ol className="mt-12 grid gap-4 lg:grid-cols-3">
         {LAYERS.map((l, i) => (

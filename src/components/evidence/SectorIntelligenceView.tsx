@@ -1,4 +1,4 @@
-import { CoverageNote, PlaceBars, StatCard } from "@/components/evidence/Evidence";
+import { PlaceBars, StatCard } from "@/components/evidence/Evidence";
 import { SOURCES } from "@/data/evidence/sources";
 import type { RegionSlug } from "@/data/geography";
 import { sectorIntelligence } from "@/data/sectors";
@@ -64,7 +64,6 @@ export function SectorIntelligenceView({ sector, region, maxNational = 6 }: { se
         </section>
       ))}
 
-      <CoverageNote wanted={config.wanted} />
     </div>
   );
 }

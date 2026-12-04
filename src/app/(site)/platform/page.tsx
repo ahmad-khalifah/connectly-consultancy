@@ -10,7 +10,7 @@ import { EARLY_ACCESS_PATH } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Connectly Intelligence",
   description:
-    "Market intelligence for Northern Nigeria: published data, field data and a clear view of the gaps, with a field team to act on it. The market assessment and regional data are available now; request early access to the rest.",
+    "Market intelligence for Northern Nigeria, built from published data and the field data we gather on every project, with a team to act on it.",
   alternates: { canonical: "/platform" },
 };
 
@@ -49,7 +49,7 @@ export default function PlatformPage() {
       <LayersSection id="layers" />
 
       <Section tone="mist" labelledBy="roadmap">
-        <SectionHeading id="roadmap" title="What’s available, and what’s coming" intro="We show only what works today as available. Everything else is labelled as in development." />
+        <SectionHeading id="roadmap" title="What’s available, and what’s coming" intro="Start with the market assessment and regional data today. The dashboard and field tools open to early access first." />
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <div>
             <h3 className="flex items-center gap-3 text-xl font-semibold">

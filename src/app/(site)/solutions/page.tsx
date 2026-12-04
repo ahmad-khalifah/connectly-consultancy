@@ -43,11 +43,6 @@ export default function SolutionsPage() {
                   </ButtonLink>
                 </div>
               )}
-              {c.slug === "acquisition" && (
-                <ButtonLink href="/about#experience" variant="secondary" className="mt-8">
-                  See an example
-                </ButtonLink>
-              )}
             </div>
             <dl className="divide-y divide-line border-y border-line">
               {c.services.map((s) => (

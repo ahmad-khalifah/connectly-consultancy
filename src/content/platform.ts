@@ -10,7 +10,7 @@ export const PLATFORM = {
   headline: "Find your customers in Northern Nigeria. Then keep them.",
   intro:
     "Connectly Intelligence combines published data with data our field teams collect, so you can see where demand is across the North West, North East and North Central. Our teams then help you win customers who keep using your product, not sign-ups who leave.",
-  status: "Connectly Intelligence is in development. The market assessment and regional data are available now.",
+  status: "The market assessment and regional data are available now. The dashboard opens to early access first.",
   aiRule:
     "AI helps us collect, translate and organise information. The data itself comes from published sources and from real people, and a person checks it before it counts. AI never produces our statistics.",
 };
@@ -37,18 +37,18 @@ export type LayerStatus = "live" | "development";
 
 export const LAYERS: { title: string; detail: string; status: LayerStatus }[] = [
   {
-    title: "Published data, labelled honestly",
-    detail: "National surveys, financial inclusion studies and official statistics, each shown with its source, year, coverage and verification status.",
+    title: "Published data, fully sourced",
+    detail: "National surveys, financial inclusion studies and official statistics, each shown with its source, year and coverage.",
     status: "live",
   },
   {
-    title: "Field data from every campaign",
+    title: "Field data from every project",
     detail: "Short, consented surveys recorded by our teams on phones that work offline, with location, date and who collected each entry.",
     status: "development",
   },
   {
-    title: "Evidence and gaps, side by side",
-    detail: "For each place you see the best evidence available and how reliable it is. Where data is missing we say so, and can collect it for you.",
+    title: "One view of each market",
+    detail: "For each place you see the best evidence available. Where public data runs out, our field teams collect what you need.",
     status: "live",
   },
 ];

@@ -36,13 +36,7 @@ const CARD_INDICATORS: [id: string, label: string][] = [
   ["children-basic-vaccines", "Children with basic vaccines"],
 ];
 
-const GAPS: IntelRow[] = [
-  { label: "Smartphone ownership", value: null, source: "Not published for single states in sources we hold", status: "Data gap flagged", tone: "gap" },
-  { label: "Internet use", value: null, source: "Not published for single states in sources we hold", status: "Data gap flagged", tone: "gap" },
-  { label: "Addressable users", value: null, source: "Needs field data on access, need and ability to pay", status: "Not estimated", tone: "gap" },
-];
-
-/** Rows for the Intelligence preview card: published state figures, then the gaps, named. */
+/** Rows for the Intelligence card: published state figures with their sources. */
 export function intelligencePlaces(): IntelPlace[] {
   return CARD_STATES.flatMap((slug) => {
     const st = getState(slug);
@@ -62,6 +56,6 @@ export function intelligencePlaces(): IntelPlace[] {
         } satisfies IntelRow,
       ];
     });
-    return [{ slug, name: st.slug === "fct" ? "FCT" : st.name, region: r.name, rows: [...rows, ...GAPS] }];
+    return [{ slug, name: st.slug === "fct" ? "FCT" : st.name, region: r.name, rows }];
   });
 }

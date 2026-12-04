@@ -4,7 +4,6 @@ import Link from "next/link";
 import { RequestForm } from "@/components/home/HomeWidgets";
 import { NorthMap } from "@/components/home/NorthMap";
 import { Container } from "@/components/ui/primitives";
-import { CASE_STUDIES } from "@/content/case-studies";
 import { QUALITY_PRINCIPLE } from "@/content/company";
 import { INDUSTRIES } from "@/content/industries";
 import { PHOTOS } from "@/content/photos";
@@ -14,7 +13,7 @@ import { ASSESSMENT_PATH } from "@/lib/site";
 const STEPS = [
   {
     title: "Find your customers",
-    detail: "Connectly Intelligence shows where demand is, with every source and every gap named.",
+    detail: "Connectly Intelligence shows where demand is, with every figure sourced.",
     href: "/platform",
     link: "Connectly Intelligence",
   },
@@ -36,7 +35,6 @@ const SECTORS = ["fintech", "healthtech", "edtech", "agritech", "mobility"];
 
 export default function Home() {
   const { values, meta } = mapLayer();
-  const caseStudy = CASE_STUDIES.find((c) => c.published);
   const sectors = INDUSTRIES.filter((i) => SECTORS.includes(i.slug));
 
   return (
@@ -71,7 +69,7 @@ export default function Home() {
               See where your customers are
             </h2>
             <p className="max-w-[46ch] text-lg text-muted lg:justify-self-end">
-              Published figures for every northern state, with the source beside each. Our own field records join them as campaigns run.
+              Published figures for every northern state, with the source beside each. Our own field records join them as our projects run.
             </p>
           </div>
           <div className="mt-10">
@@ -130,45 +128,22 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Proof: the keke record */}
-      {caseStudy && (
-        <section aria-labelledby="proof" className="border-t border-line bg-paper py-16 sm:py-24">
-          <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-            <div>
-              <h2 id="proof" className="text-[2.25rem] sm:text-[3rem]">
-                From the field
-              </h2>
-              <p className="mt-4 max-w-[40ch] text-lg text-muted">{caseStudy.challenge}</p>
-              <Link href="/about#experience" className="mt-6 inline-block font-medium underline underline-offset-4 hover:text-ink-2">
-                Read the case study
-              </Link>
-            </div>
-            <div>
-              <article className="overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_var(--color-ink),0_24px_44px_-20px_var(--color-lift)]">
-                <header className="bg-ink px-5 py-3 text-paper">
-                  <h3 className="text-[1.25rem] tracking-[-0.02em] text-paper">{caseStudy.title}</h3>
-                </header>
-                <dl className="notebook">
-                  {caseStudy.work.map((w) => {
-                    const [head, ...rest] = w.split(": ");
-                    const body = rest.join(": ");
-                    return (
-                      <div key={w} className="border-b border-ink px-5 py-3.5 last:border-b-0">
-                        <dt className="font-medium">{head}</dt>
-                        {body && <dd className="mt-0.5 text-sm text-muted">{body.charAt(0).toUpperCase() + body.slice(1)}</dd>}
-                      </div>
-                    );
-                  })}
-                  <div className="px-5 py-3.5">
-                    <dt className="font-medium">Results</dt>
-                    <dd className="mt-0.5 text-sm text-muted">Not published yet. We show figures only once the client agrees.</dd>
-                  </div>
-                </dl>
-              </article>
-            </div>
-          </Container>
-        </section>
-      )}
+      {/* Connectly Intelligence grows with every project */}
+      <section aria-labelledby="intel-title" className="border-t border-line bg-paper py-16 sm:py-24">
+        <Container className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <h2 id="intel-title" className="text-[2.25rem] sm:text-[3rem]">
+            Every project makes Connectly Intelligence sharper
+          </h2>
+          <div className="lg:pt-3">
+            <p className="max-w-[52ch] text-lg text-ink-2 sm:text-xl">
+              We are building Connectly Intelligence with the data we gather on every project: where demand is, which channels reach people, and what keeps them using a product. Each startup we work with starts from more of it.
+            </p>
+            <Link href="/platform" className="mt-6 inline-block font-medium underline underline-offset-4 hover:text-ink-2">
+              About Connectly Intelligence
+            </Link>
+          </div>
+        </Container>
+      </section>
 
       {/* Request */}
       <section id="request" aria-labelledby="request-title" className="scroll-mt-16 border-t border-ink bg-canvas py-16 sm:py-24">
@@ -178,7 +153,7 @@ export default function Home() {
             <h2 id="request-title" className="text-[2.25rem] sm:text-[3rem]">
               Tell us where you want to grow
             </h2>
-            <p className="mt-4 max-w-[40ch] text-lg text-muted">Ask for a market assessment, or join early access to our field data tools and client dashboard.</p>
+            <p className="mt-4 max-w-[40ch] text-lg text-muted">Ask for a market assessment, or join early access to the Connectly Intelligence dashboard.</p>
             <dl className="ruled mt-8 text-[0.9375rem]">
               <div className="py-3">
                 <dt className="font-medium">Live now</dt>
@@ -191,7 +166,7 @@ export default function Home() {
               </div>
               <div className="py-3">
                 <dt className="font-medium">Early access</dt>
-                <dd className="text-muted">Field data tools and the client dashboard, in development.</dd>
+                <dd className="text-muted">Be first to use the Connectly Intelligence dashboard.</dd>
               </div>
             </dl>
           </div>

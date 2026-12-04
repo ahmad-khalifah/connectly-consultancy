@@ -10,7 +10,11 @@ const STATUS_TONE: Record<Verification, string> = {
   superseded: "bg-bad-soft text-bad",
 };
 
+/** Only checked figures carry a badge; the source line travels with every figure regardless. */
+const checked = (s: Verification) => s === "verified" || s === "cross-checked";
+
 export function StatusPill({ status }: { status: Verification }) {
+  if (!checked(status)) return null;
   return (
     <span title={VERIFICATION_TEXT[status]} className={`inline-block rounded px-1.5 py-0.5 text-[0.7rem] font-medium ${STATUS_TONE[status]}`}>
       {VERIFICATION_LABEL[status]}
@@ -42,8 +46,12 @@ export function Provenance({ f, summary = "Source and definition" }: { f: Figure
           </a>
           , {f.source.publisher}. Published {f.source.published}.{o.locator ? ` ${o.locator}.` : ""}
         </dd>
-        <dt className="font-medium text-ink">Status</dt>
-        <dd>{VERIFICATION_TEXT[o.verification]}</dd>
+        {checked(o.verification) && (
+          <>
+            <dt className="font-medium text-ink">Status</dt>
+            <dd>{VERIFICATION_TEXT[o.verification]}</dd>
+          </>
+        )}
       </dl>
       {o.note && <p className="mt-2">{o.note}</p>}
     </details>

@@ -56,7 +56,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     capabilities: ["entry", "acquisition"],
     results: [],
-    published: true,
+    published: false,
   },
 ];
 

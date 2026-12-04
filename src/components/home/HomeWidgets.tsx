@@ -23,11 +23,6 @@ export interface IntelPlace {
   rows: IntelRow[];
 }
 
-const TONE = {
-  good: "bg-good-soft text-good",
-  warn: "bg-warn-soft text-warn",
-  gap: "bg-accent-soft text-accent-ink",
-};
 
 export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
   const [slug, setSlug] = useState(places[0]?.slug);
@@ -37,7 +32,7 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
     <div className="overflow-hidden rounded-xl border border-line bg-paper">
       <div className="flex items-center justify-between gap-3 bg-brand px-4 py-3 text-cream sm:px-5">
         <p className="font-display font-bold">Connectly Intelligence</p>
-        <p className="mono text-[0.6875rem] text-cream/75">Preview</p>
+        <p className="mono text-[0.6875rem] text-cream/75">Published data</p>
       </div>
       <div role="group" aria-label="Choose a state" className="flex gap-1.5 overflow-x-auto border-b border-line px-4 py-3 sm:px-5">
         {places.map((p) => (
@@ -54,7 +49,7 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
       </div>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">
-          What Connectly knows about {place.name}, with sources and confidence
+          Published figures for {place.name}, with sources
         </caption>
         <thead>
           <tr className="mono text-[0.6875rem] text-muted">
@@ -64,9 +59,6 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
             <th scope="col" className="px-2 py-2 text-right font-medium">
               Value
             </th>
-            <th scope="col" className="hidden px-4 py-2 font-medium sm:table-cell sm:px-5">
-              Confidence
-            </th>
           </tr>
         </thead>
         <tbody>
@@ -75,18 +67,14 @@ export function IntelligenceCard({ places }: { places: IntelPlace[] }) {
               <td className="px-4 py-3 sm:px-5">
                 <span className="block font-medium">{r.label}</span>
                 <span className="block text-xs text-muted">{r.source}</span>
-                <span className={`mono mt-1.5 inline-block rounded px-1.5 py-0.5 text-[0.6875rem] sm:hidden ${TONE[r.tone]}`}>{r.status}</span>
               </td>
               <td className="px-2 py-3 text-right font-display text-lg font-bold tabular">{r.value ?? <span className="whitespace-nowrap text-sm font-medium text-muted">Not shown</span>}</td>
-              <td className="hidden px-4 py-3 sm:table-cell sm:px-5">
-                <span className={`mono inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[0.6875rem] ${TONE[r.tone]}`}>{r.status}</span>
-              </td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="border-t border-line bg-mist px-4 py-3 text-xs text-muted sm:px-5">
-        State figures are survey estimates for women age 15–49 or for births and children, as labelled in each source. Gaps are shown, never filled with estimates.
+        State figures are survey estimates for women age 15–49 or for births and children, as labelled in each source.
       </p>
     </div>
   );
@@ -277,7 +265,7 @@ export function RequestForm() {
           {(
             [
               ["market-assessment", "Market assessment", "Live now"],
-              ["early-access", "Dashboard early access", "In development"],
+              ["early-access", "Dashboard early access", "Be first in"],
             ] as const
           ).map(([v, label, note]) => (
             <label key={v} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${goal === v ? "border-ink bg-mist" : "border-line bg-paper"}`}>

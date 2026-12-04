@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SectorIntelligenceView } from "@/components/evidence/SectorIntelligenceView";
-import { ButtonLink, ContactBand, Notice, PageHeader, Section } from "@/components/ui/primitives";
+import { ButtonLink, ContactBand, PageHeader, Section } from "@/components/ui/primitives";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { CAPABILITIES } from "@/content/company";
 import { getIndustry, INDUSTRIES } from "@/content/industries";
@@ -94,9 +94,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 {experience[0].title}
               </Link>
             </p>
-          ) : (
-            <Notice>We have not published a case study in this sector yet. We will tell you plainly what relevant experience we have when we discuss your plans.</Notice>
-          )}
+          ) : null}
         </div>
       </Section>
       <ContactBand title="Planning your launch in Northern Nigeria?" />

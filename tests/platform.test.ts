@@ -39,11 +39,13 @@ describe("homepage map and intelligence card", () => {
     if (meta) expect(Object.keys(values)).toHaveLength(20);
     else expect(values).toEqual({});
   });
-  it("shows gaps instead of estimates for smartphones, internet and addressable users", () => {
+  it("shows only sourced figures on the Intelligence card, never blanks or estimates", () => {
     for (const p of intelligencePlaces()) {
-      const gaps = p.rows.filter((r) => r.tone === "gap");
-      expect(gaps.map((g) => g.label)).toEqual(["Smartphone ownership", "Internet use", "Addressable users"]);
-      for (const g of gaps) expect(g.value).toBeNull();
+      expect(p.rows.length).toBeGreaterThan(0);
+      for (const r of p.rows) {
+        expect(r.value).not.toBeNull();
+        expect(r.source.length).toBeGreaterThan(0);
+      }
     }
   });
 });

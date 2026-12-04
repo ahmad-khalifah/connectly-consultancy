@@ -149,9 +149,13 @@ export function PlatformPreview({ layers, initialState = "kano" }: { layers: Pre
 
       <figcaption className="border-t border-line bg-mist px-4 py-3 text-xs text-muted sm:px-5">
         {layer.source}, {layer.period}.{" "}
-        <span title={layer.statusNote} className={`rounded px-1.5 py-0.5 font-medium ${layer.statusTone === "good" ? "bg-good-soft text-good" : "bg-warn-soft text-warn"}`}>
-          {layer.statusLabel}
-        </span>{" "}
+        {layer.statusTone === "good" && (
+          <>
+            <span title={layer.statusNote} className="rounded bg-good-soft px-1.5 py-0.5 font-medium text-good">
+              {layer.statusLabel}
+            </span>{" "}
+          </>
+        )}
         All 20 places come from one survey, so they can be compared. Survey estimates for single states carry wider margins of error.
       </figcaption>
     </figure>
